@@ -69,150 +69,238 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Font chữ & File CSS giao diện (Luôn đặt dưới cùng) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Fonts & Style -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-
-    <style>
-      :root {
-        --navy-blue: #1a2b4c;
-        --gold-accent: #c59b27;
-      }
-
-      /* Căn giữa toàn bộ vùng main */
-      .update-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 60vh;
-        padding: 40px 15px;
-      }
-
-      /* Khung Thông Báo Cập Nhật */
-      .updating-card {
-        background-color: #ffffff;
-        border-top: 4px solid var(--gold-accent);
-        border-radius: 12px;
-        padding: 45px 30px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-        max-width: 550px;
-        width: 100%;
-
-        /* Căn giữa tuyệt đối nội dung */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center !important;
-      }
-
-      /* Hiệu ứng biểu tượng bánh răng xoay */
-      .icon-wrapper {
-        position: relative;
-        display: flex;
-        justify-content: center;
-        margin-bottom: 20px;
-      }
-
-      .updating-icon {
-        font-size: 3.8rem;
-        display: inline-block;
-        animation: spin 6s infinite linear;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-
-      .updating-card h3 {
-        color: var(--navy-blue);
-        font-size: 1.4rem;
-        margin-bottom: 12px;
-        font-weight: 700;
-        font-family: "Playfair Display", serif;
-        text-align: center !important;
-        width: 100%;
-      }
-
-      .updating-card p {
-        color: #555555;
-        font-size: 0.98rem;
-        line-height: 1.6;
-        margin: 0 auto 10px auto;
-        font-family: "Inter", sans-serif;
-        text-align: center !important;
-        width: 100%;
-      }
-
-      .updating-sub {
-        font-style: italic;
-        color: #888888 !important;
-        font-size: 0.9rem !important;
-        margin-bottom: 28px !important;
-        text-align: center !important;
-      }
-
-      /* Nút Quay Về Trang Chủ */
-      .btn-home {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px 28px;
-        background-color: var(--navy-blue);
-        color: #ffffff !important;
-        text-decoration: none;
-        border-radius: 30px;
-        font-weight: 600;
-        font-size: 0.92rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(26, 43, 76, 0.15);
-        font-family: "Inter", sans-serif;
-      }
-
-      .btn-home:hover {
-        background-color: var(--gold-accent);
-        transform: translateY(-3px);
-        box-shadow: 0 6px 15px rgba(197, 155, 39, 0.3);
-      }
-    </style>
   </head>
 
   <body>
-    <!-- Header tự động nhúng qua JS -->
     <header id="header-placeholder"></header>
 
-    <main class="container update-wrapper">
-      <div class="updating-card">
-        <div class="icon-wrapper">
-          <span class="updating-icon">⚙️</span>
+    <main class="container section-padding">
+      <article class="info-box" style="padding: 30px">
+        <!-- Tiêu đề trang -->
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center !important;
+            width: 100%;
+            margin-bottom: 30px;
+          "
+        >
+          <h1
+            class="card-title"
+            style="
+              text-align: center !important;
+              width: 100% !important;
+              margin: 0 0 10px 0;
+              font-size: 26px;
+              color: var(--navy-blue);
+            "
+          >
+            TỔ CHỨC
+          </h1>
+          <p
+            style="
+              text-align: center !important;
+              width: 100% !important;
+              color: #666;
+              margin: 0 0 6px 0;
+              font-weight: 600;
+            "
+          >
+            Xứ Đoàn Phê-rô Đoàn Công Quý – Giáo Xứ Hòa Giang
+          </p>
+          <p
+            style="
+              text-align: center !important;
+              max-width: 620px;
+              color: #666;
+              margin: 0;
+              font-size: 0.92rem;
+            "
+          >
+            Danh bạ giới thiệu quý Cha phụ trách, Ban Điều Hành và các Ban, Ca
+            Đoàn đang hoạt động trong Xứ Đoàn.
+          </p>
         </div>
-        <h3>Hệ Thống Đang Nâng Cấp</h3>
-        <p>
-          Trang <strong>Cơ Cấu Tổ Chức & Ban Ngành</strong> đang trong quá trình
-          hoàn thiện dữ liệu và hình ảnh nhân sự.
-        </p>
-        <p class="updating-sub">Xin quý cộng đoàn vui lòng quay lại sau!</p>
-        <a href="index.html" class="btn-home">⬅ Trở về Trang Chủ</a>
-      </div>
+
+        <div class="dir-layout">
+          <!-- Menu nhanh -->
+          <nav class="dir-sidenav" aria-label="Điều hướng nhanh trang Tổ Chức">
+            <a href="#linh-muc">Linh Mục</a>
+            <a href="#dieu-hanh">Ban Điều Hành</a>
+            <a href="#truyen-thong">Ban Truyền Thông</a>
+            <a href="#sinh-hoat">Ban Sinh Hoạt</a>
+            <a href="#ca-doan">Ca Đoàn</a>
+            <a href="#doan-sinh">Đoàn Sinh</a>
+          </nav>
+
+          <div class="dir-content">
+            <!-- LINH MỤC PHỤ TRÁCH -->
+            <section id="linh-muc" class="dir-section">
+              <h2 class="dir-section-title">
+                <span class="dir-title-icon">✝️</span> Linh Mục Phụ Trách
+              </h2>
+              <div class="dir-grid">
+                <div class="dir-profile">
+                  <div class="dir-avatar">✝️</div>
+                  <p class="dir-name">Lm. Phanxicô Xaviê Trịnh Quốc Đạt</p>
+                  <span class="dir-role">Cha Xứ</span>
+                  <p class="dir-desc">
+                    Coi sóc mục vụ chung của Giáo xứ Hòa Giang.
+                  </p>
+                </div>
+                <div class="dir-profile">
+                  <div class="dir-avatar">🙏</div>
+                  <p class="dir-name">Lm. Phanxicô Xaviê Trịnh Quốc Đạt</p>
+                  <span class="dir-role">Cha Tuyên Úy</span>
+                  <p class="dir-desc">
+                    Đồng hành thiêng liêng cùng Xứ Đoàn Thiếu Nhi.
+                  </p>
+                </div>
+                <div class="dir-profile">
+                  <div class="dir-avatar">✝️</div>
+                  <p class="dir-name">Chưa cập nhật tên</p>
+                  <span class="dir-role">Cha Phó</span>
+                  <p class="dir-desc">
+                    Hỗ trợ Cha Xứ trong công việc mục vụ giáo xứ.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- BAN ĐIỀU HÀNH XỨ ĐOÀN -->
+            <section id="dieu-hanh" class="dir-section">
+              <h2 class="dir-section-title">
+                <span class="dir-title-icon">🎖️</span> Ban Điều Hành Xứ Đoàn
+              </h2>
+              <div class="dir-grid">
+                <div class="dir-profile">
+                  <div class="dir-avatar">🎖️</div>
+                  <p class="dir-name">Chưa cập nhật tên</p>
+                  <span class="dir-role">Trưởng Xứ Đoàn</span>
+                  <p class="dir-desc">
+                    Điều hành chung mọi hoạt động của Xứ Đoàn.
+                  </p>
+                </div>
+                <div class="dir-profile">
+                  <div class="dir-avatar">🧭</div>
+                  <p class="dir-name">Chưa cập nhật tên</p>
+                  <span class="dir-role">Phó Nội</span>
+                  <p class="dir-desc">
+                    Phụ trách điều hành nội bộ, sinh hoạt và đoàn sinh.
+                  </p>
+                </div>
+                <div class="dir-profile">
+                  <div class="dir-avatar">🧭</div>
+                  <p class="dir-name">Chưa cập nhật tên</p>
+                  <span class="dir-role">Phó Ngoại</span>
+                  <p class="dir-desc">
+                    Phụ trách đối ngoại với giáo xứ, giáo phận và các đơn vị
+                    bạn.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- BAN TRUYỀN THÔNG -->
+            <section id="truyen-thong" class="dir-section">
+              <h2 class="dir-section-title">
+                <span class="dir-title-icon">📷</span> Ban Truyền Thông
+              </h2>
+              <div class="dir-grid">
+                <div class="dir-profile">
+                  <img
+                    src="img/btt.jpg"
+                    alt="Ban Truyền Thông"
+                    class="dir-avatar"
+                  />
+                  <p class="dir-name">Lương Nguyễn Bảo Trân</p>
+                  <span class="dir-role">Trưởng Ban Truyền Thông</span>
+                  <p class="dir-desc">
+                    Phụ trách truyền thông, hình ảnh, video và nội dung về các
+                    hoạt động của Xứ Đoàn.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- BAN SINH HOẠT -->
+            <section id="sinh-hoat" class="dir-section">
+              <h2 class="dir-section-title">
+                <span class="dir-title-icon">🎲</span> Ban Sinh Hoạt
+              </h2>
+              <div class="dir-grid">
+                <div class="dir-profile">
+                  <div class="dir-avatar">🎲</div>
+                  <p class="dir-name">Chưa cập nhật tên</p>
+                  <span class="dir-role">Trưởng Ban Sinh Hoạt</span>
+                  <p class="dir-desc">
+                    Phụ trách các hoạt động sinh hoạt, trò chơi và chương trình
+                    dành cho đoàn sinh.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- CA ĐOÀN -->
+            <section id="ca-doan" class="dir-section">
+              <h2 class="dir-section-title">
+                <span class="dir-title-icon">🎵</span> Ca Đoàn
+              </h2>
+              <div class="dir-grid">
+                <div class="dir-profile">
+                  <div class="dir-avatar">🎵</div>
+                  <p class="dir-name">Annê Nguyễn Thị Hồng Phượng</p>
+                  <span class="dir-role">Trưởng Ca Đoàn Cecilia</span>
+                  <p class="dir-desc">
+                    Phụ trách hát lễ cho Thánh Lễ I (Chúa Nhật).
+                  </p>
+                </div>
+                <div class="dir-profile">
+                  <img
+                    src="img/teresa.jpg"
+                    alt="ca đoàn teresa"
+                    class="dir-avatar"
+                  />
+                  <p class="dir-name">Marie Léonore Phan Thị Diệp</p>
+                  <span class="dir-role">Trưởng Ca Đoàn Teresa</span>
+                  <p class="dir-desc">
+                    Phụ trách hát lễ cho Thánh Lễ II (Chúa Nhật, dành cho Thiếu
+                    Nhi).
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ĐOÀN SINH -->
+            <section id="doan-sinh" class="dir-section">
+              <h2 class="dir-section-title">
+                <span class="dir-title-icon">👦</span> Đoàn Sinh
+              </h2>
+              <div class="dir-cta">
+                <div class="dir-cta-text">
+                  <h3>Danh Sách Các Lớp Giáo Lý & Đoàn Sinh</h3>
+                  <p>
+                    Đồng Mạ Non · Nảy Mầm · Rước Lễ 1-2-3 · Thêm Sức 1-2-3 · Bao
+                    Đồng
+                  </p>
+                </div>
+                <a href="doan-sinh.html" class="dir-cta-btn"
+                  >Xem danh sách lớp &rarr;</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
     </main>
 
-    <!-- Footer tự động nhúng qua JS -->
     <footer id="footer-placeholder"></footer>
 
     <script src="js/script.js" defer></script>

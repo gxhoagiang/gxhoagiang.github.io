@@ -811,3 +811,262 @@ section:first-of-type,
   border: 1px solid #e2e8f0 !important;
   display: block !important;
 }
+
+/* ==========================================================
+   8. TRANG TỔ CHỨC — THIẾT KẾ DẠNG DANH BẠ (to-chuc.html)
+   Bố cục: menu nhanh bên trái (dir-sidenav) + các khối hồ sơ
+   (dir-section > dir-grid > dir-profile) bên phải. Không dùng
+   sơ đồ cây/connector — chỉ dùng class mới, không đổi CSS cũ.
+   ========================================================== */
+
+.dir-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+}
+
+/* Menu nhanh: sticky bên trái trên desktop */
+.dir-sidenav {
+  flex: 0 0 200px;
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dir-sidenav a {
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+}
+
+.dir-sidenav a:hover {
+  background: rgba(11, 29, 58, 0.05);
+  color: var(--navy-blue);
+}
+
+.dir-sidenav a:active,
+.dir-sidenav a:focus {
+  color: var(--navy-blue);
+  border-left-color: var(--gold-accent);
+  background: rgba(184, 151, 66, 0.08);
+}
+
+.dir-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Từng khối (Linh mục, Ban điều hành, Ca đoàn...) */
+.dir-section {
+  scroll-margin-top: 90px;
+  margin-bottom: 36px;
+}
+
+.dir-section:last-child {
+  margin-bottom: 0;
+}
+
+.dir-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--navy-blue);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dir-section-title .dir-title-icon {
+  font-size: 1.15rem;
+}
+
+/* Lưới hồ sơ (profile cards) */
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.dir-profile {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dir-profile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.dir-avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  background: #f1f5f9;
+  border: 1px dashed #cbd5e1;
+  color: #94a3b8;
+  overflow: hidden;
+}
+
+/* Khi thay bằng ảnh thật: <img class="dir-avatar"> tự động bo tròn, phủ kín khung */
+img.dir-avatar {
+  border-style: solid;
+  object-fit: cover;
+}
+
+.dir-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--navy-blue);
+  margin-bottom: 4px;
+}
+
+.dir-role {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin-bottom: 10px;
+}
+
+.dir-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Khối liên kết nổi bật (dùng cho mục Đoàn Sinh -> trang danh sách lớp) */
+.dir-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--navy-blue);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 26px 28px;
+}
+
+.dir-cta-text h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.dir-cta-text p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.dir-cta-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-accent);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 12px 22px;
+  border-radius: 30px;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.dir-cta-btn:hover {
+  background: #a3841f;
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 900px) {
+  .dir-layout {
+    flex-direction: column;
+  }
+
+  /* Menu nhanh chuyển thành thanh pill cuộn ngang, DÍNH lại dưới
+     header khi cuộn trang — để bấm chuyển mục mà không cần cuộn
+     ngược lên đầu (thao tác chính trên điện thoại). */
+  .dir-sidenav {
+    position: sticky;
+    top: 64px; /* = chiều cao header trên mobile */
+    z-index: 999; /* dưới header (1000), trên nội dung */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* hiện hết các mục, tự xuống dòng thay vì cuộn ngang */
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 10px 8px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #eef0f3;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .dir-sidenav a {
+    flex-grow: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 20px;
+    background: #f4f6f9;
+  }
+
+  .dir-sidenav a:active,
+  .dir-sidenav a:focus {
+    border-left-color: transparent;
+    border-bottom-color: var(--gold-accent);
+  }
+
+  /* Bù lại khoảng trống để nội dung không bị thanh pill sticky che mất
+     tiêu đề mục khi bấm nhảy tới (anchor jump) */
+  .dir-section {
+    scroll-margin-top: 200px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .dir-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 20px;
+  }
+
+  .dir-profile {
+    padding: 18px 14px;
+  }
+
+  .dir-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.4rem;
+   }
+}

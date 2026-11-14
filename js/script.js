@@ -80,10 +80,12 @@ document.addEventListener("DOMContentLoaded", function () {
       for (let i = start; i <= end; i++) {
         const paddedNumber = String(i).padStart(3, "0");
         const downloadName = `GX-HoaGiang-${paddedNumber}.jpg`;
-        const imageSrc = `./thu_vien/${i}.jpg`;
+        const imageSrc = `./thu_vien/${i}.jpg`; // ảnh gốc (dùng khi phóng to / tải về)
+        const thumbSrc = `./thu_vien/thumb/${i}.jpg`; // ảnh nhỏ (dùng cho lưới)
 
+        // onerror: nếu chưa có ảnh nhỏ thì tự dùng ảnh gốc, web không bị vỡ
         htmlContent += `
-          <img src="${imageSrc}" alt="Ảnh sự kiện Giáo Xứ Hòa Giang ${i}" loading="lazy" style="cursor: pointer; transition: transform 0.3s ease, opacity 0.3s ease;" onclick="openModal('${imageSrc}', '${downloadName}')" onmouseenter="this.style.transform='scale(1.02)'; this.style.opacity='0.9';" onmouseleave="this.style.transform='scale(1)'; this.style.opacity='1';">
+          <img src="${thumbSrc}" alt="Ảnh sự kiện Giáo Xứ Hòa Giang ${i}" loading="lazy" decoding="async" style="cursor: pointer; transition: transform 0.3s ease, opacity 0.3s ease;" onerror="this.onerror=null;this.src='${imageSrc}'" onclick="openModal('${imageSrc}', '${downloadName}')" onmouseenter="this.style.transform='scale(1.02)'; this.style.opacity='0.9';" onmouseleave="this.style.transform='scale(1)'; this.style.opacity='1';">
         `;
       }
       gallery.innerHTML = htmlContent;
