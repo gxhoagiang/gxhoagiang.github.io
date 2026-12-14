@@ -1,0 +1,97 @@
+/* ==========================================================
+   TRANG "ĐANG CẬP NHẬT" (dong-gop.html, to-chuc1.html)
+   ========================================================== */
+.update-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 40px 15px;
+}
+
+.updating-card {
+  background-color: var(--white);
+  border-top: 4px solid var(--gold-accent);
+  border-radius: 12px;
+  padding: 45px 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  max-width: 550px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.updating-icon {
+  font-size: 3.8rem;
+  display: inline-block;
+  animation: spin 6s infinite linear;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* `h3 { text-align:left !important }` toàn cục buộc phải dùng !important ở đây;
+   sẽ bỏ khi luật h3 toàn cục được thu hẹp. */
+.updating-card h3 {
+  color: var(--navy-blue);
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  text-align: center !important;
+  width: 100%;
+}
+
+.updating-card p {
+  color: #555;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0 auto 10px auto;
+  font-family: var(--font-body);
+  text-align: center;
+  width: 100%;
+}
+
+.updating-card .updating-sub {
+  font-style: italic;
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+.btn-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  background-color: var(--navy-blue);
+  color: var(--white);
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(11, 29, 58, 0.15);
+  font-family: var(--font-body);
+}
+
+.btn-home:hover {
+  background-color: var(--gold-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(184, 151, 66, 0.3);
+}

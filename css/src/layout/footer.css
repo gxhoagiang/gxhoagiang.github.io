@@ -1,0 +1,95 @@
+/* ==========================================================
+   FOOTER — components/footer.html
+   Gom từ: quy tắc `footer` cũ trong style.css + khối <style> và
+   inline style từng nằm trong footer.html (hai nơi này từng
+   ghi đè nhau bằng !important).
+   ========================================================== */
+footer {
+  color: var(--white);
+  margin-top: 50px;
+  width: 100%;
+}
+
+.footer-wrapper {
+  background-color: var(--navy-footer);
+  color: var(--white);
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 40px 20px 20px 20px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-title {
+  color: var(--gold-light);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin: 0 0 10px;
+}
+
+.footer-title--tight {
+  margin-bottom: 0; /* dòng phụ ngay bên dưới cách 4px, như bản gốc */
+}
+
+.footer-title--spaced {
+  margin-bottom: 12px;
+}
+
+.footer-sub {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f0f0f0;
+  margin: 4px 0 0;
+}
+
+.footer-address {
+  margin: 10px 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+.footer-contact,
+.footer-link {
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+
+.footer-contact {
+  margin: 6px 0;
+}
+
+.footer-link {
+  margin-bottom: 8px;
+}
+
+.footer-icon {
+  width: 25px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.footer-wrapper a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-wrapper a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 30px;
+  padding: 20px 0 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}

@@ -1,0 +1,26 @@
+/* Trình soạn thảo bài viết (Quill) */
+.ql-toolbar.ql-snow { border-color: #cfc9ba; border-radius: 8px 8px 0 0; background: #faf8f3; position: sticky; top: 0; z-index: 5; }
+.ql-container.ql-snow { border-color: #cfc9ba; border-radius: 0 0 8px 8px; background: #fff; font-family: var(--font-serif); font-size: 1.05rem; }
+.ql-editor { min-height: 420px; line-height: 1.7; }
+.ql-editor h2, .ql-editor h3 { font-family: var(--font-serif); color: var(--navy); }
+.ql-editor blockquote { border-left: 4px solid var(--gold); background: var(--gold-soft); padding: 0.5rem 1rem; }
+.ql-editor figure { margin: 1rem 0; text-align: center; cursor: pointer; }
+.ql-editor figure img { max-width: 100%; border-radius: 6px; }
+.ql-editor figure figcaption { color: var(--muted); font-size: 0.9rem; font-style: italic; margin-top: 0.3rem; }
+.ql-editor figure:hover img { outline: 3px solid var(--gold); }
+.ql-snow .ql-picker.ql-header .ql-picker-label::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item::before { content: "Đoạn văn"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: "Tiêu đề lớn"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: "Tiêu đề nhỏ"; }
+.ql-snow .ql-tooltip { z-index: 20; }
+.ql-snow .ql-tooltip::before { content: "Liên kết:"; }
+.ql-snow .ql-tooltip a.ql-action::after { content: "Sửa"; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: "Gỡ"; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: "Lưu"; }
+.btn-image-tool { margin-left: 4px; }
+.preview-frame { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.side-card h3 { margin-bottom: 0.7rem; }
+.cover-box { border: 2px dashed #cfc9ba; border-radius: 8px; padding: 0.6rem; text-align: center; }
+.cover-box img { max-width: 100%; border-radius: 6px; display: block; margin: 0 auto 0.5rem; }

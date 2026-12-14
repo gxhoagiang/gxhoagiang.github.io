@@ -1,0 +1,19 @@
+/* Đẩy nội dung bên dưới cách xa Header ra */
+main,
+section:first-of-type,
+.hero-section,
+.page-header {
+  padding-top: 30px !important; /* Đẩy nội dung bên trong xuống 30px */
+}
+
+/* Tùy chỉnh riêng khi xem trên điện thoại nếu muốn thưa hơn */
+@media screen and (max-width: 768px) {
+  main,
+  section:first-of-type,
+  .hero-section,
+  .page-header {
+    padding-top: 25px !important;
+    margin-top: 10px !important; /* Đẩy nguyên khối banner xuống */
+  }
+}
+

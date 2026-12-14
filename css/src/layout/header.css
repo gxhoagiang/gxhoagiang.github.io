@@ -1,0 +1,99 @@
+/* ==========================================================
+   2. HEADER & LOGO & MENU DI ĐỘNG
+   ========================================================== */
+header {
+  background-color: rgba(255, 255, 255, 0.92) !important; /* Kính mờ nhẹ */
+  backdrop-filter: blur(8px); /* Hiệu ứng làm mờ hậu cảnh */
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.brand-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-main {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy-blue);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+#main-nav ul {
+  display: flex;
+  gap: 20px;
+}
+
+#main-nav a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+#main-nav a:hover,
+#main-nav a.active {
+  color: var(--navy-blue);
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+#mobile-btn {
+  display: none;
+}
+
+
+/* Trạng thái tải tin ở trang chủ + focus bàn phím dùng chung */
+.news-status {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-accent);
+  outline-offset: 2px;
+}
+
+.mobile-menu-btn {
+  font-family: inherit;
+}

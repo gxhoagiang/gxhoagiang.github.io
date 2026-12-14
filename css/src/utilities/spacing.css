@@ -1,0 +1,37 @@
+/* ==========================================================
+   TIỆN ÍCH (utilities) — phải nạp CUỐI CÙNG để thắng các rule thành phần.
+   Quy ước tên: u-<thuộc tính><giá trị px>. Chỉ thêm khi thật sự dùng.
+   ========================================================== */
+.u-mb-0 { margin-bottom: 0; }
+.u-mb-5 { margin-bottom: 5px; }
+.u-mb-8 { margin-bottom: 8px; }
+.u-mb-10 { margin-bottom: 10px; }
+.u-mb-12 { margin-bottom: 12px; }
+.u-mb-15 { margin-bottom: 15px; }
+.u-mb-20 { margin-bottom: 20px; }
+
+.u-mt-5 { margin-top: 5px; }
+.u-mt-6 { margin-top: 6px; }
+.u-mt-10 { margin-top: 10px; }
+.u-mt-15 { margin-top: 15px; }
+.u-mt-20 { margin-top: 20px; }
+.u-mt-25 { margin-top: 25px; }
+.u-mt-30 { margin-top: 30px; }
+.u-mt-35 { margin-top: 35px; }
+
+.u-p-30 { padding: 30px; }
+.u-fs-105 { font-size: 1.05rem; }
+
+.u-my-5 { margin-top: 5px; margin-bottom: 5px; }
+.u-my-20 { margin-top: 20px; margin-bottom: 20px; }
+
+.u-pl-0 { padding-left: 0; }
+.u-pl-20 { padding-left: 20px; }
+
+.u-center { text-align: center; }
+.u-right { text-align: right; }
+.u-fw-600 { font-weight: 600; }
+.u-fw-bold { font-weight: 700; }
+.u-italic { font-style: italic; }
+.u-lh-16 { line-height: 1.6; }
+.u-list-none { list-style: none; }

@@ -1,0 +1,135 @@
+/* ==========================================================
+   4. LỊCH GIỜ LỄ & BỘ LƯỚI CARD NGANG
+   ========================================================== */
+.schedule-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 25px 0 !important;
+  padding: 24px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box !important;
+}
+
+.schedule-section h2 {
+  font-size: 1.25rem;
+  color: var(--navy-blue);
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 10px;
+  font-family: var(--font-heading);
+  text-align: center;
+}
+
+.schedule-time-group {
+  width: 100% !important;
+  margin-bottom: 15px;
+}
+
+.schedule-time-group:last-child {
+  margin-bottom: 0;
+}
+
+.schedule-time-group h3 {
+  color: #4b5563;
+  font-size: 0.95rem;
+  margin: 0 0 14px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.schedule-cards-container {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.schedule-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 18px !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease;
+}
+
+.schedule-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-color: #cbd5e1;
+}
+
+.schedule-card .field {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px dashed #edf2f7 !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.schedule-card .field:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.schedule-card .field:first-child {
+  padding-top: 0 !important;
+}
+
+.field-label {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+}
+
+.field-data {
+  color: #334155 !important;
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
+  text-align: left !important;
+  width: 100% !important;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+
+.schedule-list {
+  padding: 10px 0;
+  width: 100%;
+}
+
+.schedule-card-title {
+  color: var(--navy-blue) !important;
+  font-size: 14px !important;
+  margin: 0 0 12px 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 8px;
+}
+
+
+/* Dòng cảnh báo trong lịch phụng vụ */
+.schedule-alert {
+  color: red;
+  text-align: center;
+  font-weight: 600;
+}

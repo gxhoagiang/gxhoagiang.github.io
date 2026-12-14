@@ -1,0 +1,63 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Xóa màu nền đè & cài đặt ảnh nền toàn trang */
+html,
+body {
+  background-color: transparent !important;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
+    url("../img/background.jpg") !important;
+
+  background-attachment: fixed !important;
+  background-size: 100vw 100vh !important; /* Ép ảnh bằng đúng 100% chiều rộng và chiều cao màn hình */
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+.section-padding {
+  padding: 40px 0;
+}
+
+/* Chuyển các mảng nền màu xám/trắng sang dạng trong suốt */
+.bg-light {
+  background-color: rgba(238, 242, 246, 0.5) !important;
+}
+
+.bg-navy {
+  background-color: var(--navy-blue);
+  color: var(--white);
+}
+
+.text-center {
+  text-align: center;
+}
+

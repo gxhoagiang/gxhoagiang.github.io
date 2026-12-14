@@ -1,0 +1,118 @@
+/* Khung trang: thanh bên + nội dung */
+.shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--navy);
+  color: #dfe5f1;
+  padding: 1.25rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.4rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.brand strong {
+  display: block;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  font-size: 1.02rem;
+  line-height: 1.15;
+}
+
+.brand span {
+  font-size: 0.75rem;
+  color: #b9c3d8;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  color: #dfe5f1;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.nav a[aria-current="page"] { background: var(--gold); color: var(--navy); font-weight: 700; }
+
+.sidebar-foot {
+  margin-top: auto;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 0.9rem;
+}
+
+.sidebar-foot .who { display: block; color: #fff; font-weight: 600; word-break: break-all; }
+.sidebar-foot .role { color: var(--gold); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.main {
+  padding: 1.6rem clamp(1rem, 3vw, 2.4rem) 3rem;
+  min-width: 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.page-head p { margin: 0; color: var(--muted); }
+
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.topbar-mobile { display: none; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0.7rem; gap: 0.6rem; }
+  .brand span { display: none; }
+  .nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar-foot { margin: 0 0 0 auto; border: 0; padding: 0; display: flex; gap: 0.6rem; align-items: center; }
+  .two-col { grid-template-columns: 1fr; }
+}

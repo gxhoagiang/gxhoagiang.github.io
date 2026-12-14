@@ -1,0 +1,5 @@
+# Phụ thuộc để chạy bộ kiểm thử (ngoài tools/requirements.txt)
+playwright==1.63.0
+Pillow==13.0.0.post1
+requests==2.34.2
+PyJWT==2.7.0

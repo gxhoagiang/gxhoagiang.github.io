@@ -1,0 +1,19 @@
+/* ==========================================================
+   1. RESET & BIẾN TOÀN CỤC (VARIABLES)
+   ========================================================== */
+:root {
+  --navy-blue: #0b1d3a;
+  --gold-accent: #b89742;
+  --gold-light: rgb(235, 170, 40); /* tiêu đề footer */
+  --navy-footer: #0f2b5c; /* xanh đậm của khối footer & nút trang chủ (khác --navy-blue, giữ nguyên nhận diện hiện có) */
+  --white: #ffffff;
+  --bg-body: #f4f6f9;
+  --border-color: #d1d5db;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --radius: 10px;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+}

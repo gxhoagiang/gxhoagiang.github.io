@@ -1,0 +1,4 @@
+# Phụ thuộc để DỰNG website từ CMS (tools/build_site.py). Phiên bản đã được kiểm thử.
+beautifulsoup4==4.15.0
+lxml==6.1.3
+nh3==0.3.8

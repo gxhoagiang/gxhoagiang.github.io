@@ -1,0 +1,55 @@
+/* Trang Tin tức: ô tìm kiếm, gợi ý, thanh lọc */
+.news-filter-wrapper {
+  margin: 0 auto 35px auto;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  padding: 0;
+  text-align: center;
+}
+
+.news-search {
+  position: relative;
+  margin-bottom: 18px;
+  width: 70%;
+}
+
+/* Dùng #id vì luật #search-input ở components/filters.css có độ ưu tiên cao hơn class. Lưu ý: xưa các giá trị này viết inline nên :focus không bao giờ hiện viền; nay viền focus hoạt động (cải thiện truy cập) */
+#search-input {
+  width: 100%;
+  padding: 16px 20px 16px 50px;
+  border: 2px solid #e2e8f0;
+  border-radius: 30px;
+  outline: none;
+  font-size: 16px;
+  background: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 20px center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+#search-suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% - 5px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  max-height: 250px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+#filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}

@@ -1,0 +1,113 @@
+/* ==========================================================
+   3. HỆ THỐNG CARD & LƯỚI TIN TỨC (TRẮNG ĐỤC NHẸ)
+   ========================================================== */
+.grid-3,
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.card,
+article.card,
+.hero-card,
+.org-card,
+.about-card,
+.info-box {
+  background: rgba(255, 255, 255, 0.9) !important; /* Trắng đục 90% */
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-sm) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover,
+.hero-card:hover,
+.org-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Ảnh trong thẻ danh sách. Thẻ bài viết (.article-card) có kiểu riêng ở pages/article.css */
+.card:not(.article-card) img,
+.hero-img {
+  display: block !important;
+  width: 100% !important;
+  height: 190px !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+.card-body,
+.hero-body {
+  padding: 18px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.tag {
+  align-self: flex-start;
+  background-color: var(--gold-accent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.card-title,
+.hero-title,
+h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy-blue);
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+  text-align: left !important;
+}
+
+.card-desc,
+.card-body p,
+.hero-body p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  text-align: justify !important;
+}
+
+.card-link,
+.btn-primary {
+  color: var(--gold-accent);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.88rem;
+  display: inline-block;
+  margin-top: auto;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+

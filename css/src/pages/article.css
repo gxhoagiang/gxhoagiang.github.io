@@ -1,0 +1,153 @@
+/* ==========================================================
+   TRANG BÀI VIẾT (article pages)
+   Thay thế các inline style từng lặp lại trên 88 bài.
+   ========================================================== */
+.article-card {
+  padding: 30px;
+}
+
+.article-title {
+  font-size: 1.8rem;
+  margin-top: 10px;
+}
+
+.article-content {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* Ảnh chính của bài: hiển thị đủ khung, không cắt.
+   (margin/bo góc trong inline style cũ vốn đã bị `.card img !important`
+   vô hiệu hóa, nên giá trị hiển thị thực tế là 0 — giữ nguyên.) */
+.article-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 0;
+}
+
+.article-photo {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.article-subheading {
+  color: var(--navy-blue);
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.article-subheading-sm {
+  color: var(--navy-blue);
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.article-section-heading {
+  color: var(--navy-blue);
+  margin: 25px 0 10px 0;
+}
+
+/* Khối nhấn mạnh trong bài */
+.prize-box {
+  background-color: #f8f9fa;
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.notice-box {
+  background-color: #f8f9fa;
+  border-left: 4px solid var(--navy-blue);
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 4px;
+}
+
+.callout-success {
+  background: #fdfaf6;
+  border-left: 4px solid #27ae60;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+/* ----------------------------------------------------------
+   Nội dung do CMS (trình soạn thảo trực quan) tạo ra.
+   Chỉ áp dụng cho .cms-body để KHÔNG ảnh hưởng các bài cũ.
+   ---------------------------------------------------------- */
+.cms-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+.cms-body p {
+  margin-bottom: 15px;
+}
+
+.cms-body h2 {
+  color: var(--navy-blue);
+  font-size: 1.4rem;
+  margin: 25px 0 10px;
+}
+
+.cms-body h3 {
+  color: var(--navy-blue);
+  font-size: 1.15rem;
+  margin: 20px 0 8px;
+}
+
+.cms-body ul,
+.cms-body ol {
+  margin: 0 0 15px;
+  padding-left: 24px;
+}
+
+.cms-body ul { list-style: disc; }
+.cms-body ol { list-style: decimal; }
+.cms-body li { margin-bottom: 6px; }
+
+.cms-body blockquote {
+  margin: 18px 0;
+  padding: 10px 18px;
+  border-left: 4px solid var(--gold-accent);
+  background: #faf6ea;
+  font-style: italic;
+}
+
+.cms-body a {
+  color: var(--navy-blue);
+  text-decoration: underline;
+}
+
+.cms-body figure {
+  margin: 22px 0;
+  text-align: center;
+}
+
+.cms-body figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.cms-body figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.cms-body .ql-align-center { text-align: center; }
+.cms-body .ql-align-right { text-align: right; }
+.cms-body .ql-align-justify { text-align: justify; }

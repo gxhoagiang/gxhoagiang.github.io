@@ -1,0 +1,27 @@
+# Kiểm tra nhanh mỗi khi có thay đổi (không cần Supabase).
+name: Kiểm tra
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: CSS / SEO / sitemap đồng bộ với nguồn
+        run: |
+          python3 tools/build-css.py --check
+          python3 tools/seo_apply.py --check
+      - name: Dựng thử website từ dữ liệu seed và so với các trang gốc
+        run: |
+          python3 tools/build_site.py --source file --out /tmp/site_out
+          python3 tests/test_build_fidelity.py /tmp/site_out
