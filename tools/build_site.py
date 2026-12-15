@@ -58,6 +58,14 @@ def source_supabase():
     return posts, cats
 
 
+def write_text(path, text, newline=None):
+    """Ghi file mà KHÔNG ghi xuyên hardlink: bản sao trong --out dùng hardlink tới file nguồn, nên phải gỡ liên kết trước khi ghi,
+    nếu không sẽ làm hỏng chính file trong repository (đã từng xảy ra: dữ liệu thử lọt vào data/posts.json)."""
+    if os.path.lexists(path): os.remove(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline=newline) as f: f.write(text)
+
+
 def copy_site(dst):
     if os.path.exists(dst): shutil.rmtree(dst)
     def ignore(d, names): return [n for n in names if (os.path.abspath(d) == os.getcwd() and n in EXCLUDE) or n == "__pycache__"]
@@ -90,8 +98,7 @@ def main():
         c = by_id.get(p.get("category_id")) or {}
         fn = p["slug"] + ".html"; public_files.add(fn)
         dest = os.path.join(out, fn)
-        if os.path.exists(dest): os.remove(dest)            # tránh ghi xuyên hardlink vào file nguồn
-        open(dest, "w", encoding="utf-8").write(render.render_article(p, c.get("name")))
+        write_text(dest, render.render_article(p, c.get("name")))
 
     # 4. gỡ trang cũ không còn công khai
     removed = []
@@ -106,10 +113,8 @@ def main():
             '        <p class="news-status">Chưa có tin tức nào được đăng.</p>'
     html = re.sub(r"(<!-- gx:cards:start -->).*?(<!-- gx:cards:end -->)", lambda m: m.group(1) + "\n" + cards + "\n        " + m.group(2), html, flags=re.S)
     html = re.sub(r"(<!-- gx:filters:start -->).*?(<!-- gx:filters:end -->)", lambda m: m.group(1) + "\n" + render.render_filters([by_id[i] for i in used]) + "\n          " + m.group(2), html, flags=re.S)
-    os.remove(f); open(f, "w", encoding="utf-8", newline="").write(html)
-
-    os.makedirs(os.path.join(out, "data"), exist_ok=True)
-    open(os.path.join(out, "data", "posts.json"), "w", encoding="utf-8").write(render.post_index(posts, by_id))
+    write_text(f, html, newline="")
+    write_text(os.path.join(out, "data", "posts.json"), render.post_index(posts, by_id))
 
     # 6. sitemap (chạy trong thư mục kết quả)
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_sitemap.py")], cwd=out, check=True, stdout=subprocess.DEVNULL)

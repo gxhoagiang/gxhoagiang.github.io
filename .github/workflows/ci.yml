@@ -25,3 +25,7 @@ jobs:
         run: |
           python3 tools/build_site.py --source file --out /tmp/site_out
           python3 tests/test_build_fidelity.py /tmp/site_out
+      - name: Phép dựng không được sửa file nguồn
+        run: |
+          python3 tests/test_build_isolation.py
+          test -z "$(git status --porcelain)" || (git status --short && exit 1)

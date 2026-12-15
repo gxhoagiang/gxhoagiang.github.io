@@ -38,5 +38,7 @@ xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemap
 if "--check" in sys.argv:
     ok = open("sitemap.xml", encoding="utf-8").read() == xml
     print("OK" if ok else "sitemap.xml chưa khớp — chạy tools/build_sitemap.py"); sys.exit(0 if ok else 1)
-open("sitemap.xml", "w", encoding="utf-8").write(xml)
+import os
+open("sitemap.xml.tmp", "w", encoding="utf-8").write(xml)
+os.replace("sitemap.xml.tmp", "sitemap.xml")     # thay thế nguyên tử: không ghi xuyên hardlink
 print(f"sitemap.xml: {len(rows)} URL")

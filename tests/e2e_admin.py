@@ -217,8 +217,12 @@ with sync_playwright() as p:
     hid = sql("select slug from public.posts where legacy_path is not null order by slug limit 1")[1]
     sql(f"update public.posts set status='hidden' where slug='{hid}'")
     env = {**os.environ, "SUPABASE_URL": BASE, "SUPABASE_ANON_KEY": "sb_publishable_khoa_thu_nghiem_khong_phai_jwt"}   # khóa kiểu mới (không phải JWT)
+    import hashlib
+    guard = {f: hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() for f in ("data/posts.json", "sitemap.xml", "tin-tuc.html", "chien-binh-2026.html")}
     r = subprocess.run([sys.executable, "tools/build_site.py", "--source", "supabase", "--out", "/tmp/site_db"], cwd=ROOT, env=env, capture_output=True, text=True)
     check("build_site.py chạy được với nguồn Supabase (qua API khách, khóa anon)", r.returncode == 0, (r.stdout + r.stderr)[-300:])
+    now_h = {f: hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() for f in guard}
+    check("dựng từ CSDL KHÔNG làm thay đổi file nào trong repository nguồn (data/posts.json, sitemap, tin-tuc, bài)", now_h == guard, [f for f in guard if guard[f] != now_h[f]])
     out = "/tmp/site_db"; rd = lambda f: open(os.path.join(out, f), encoding="utf-8").read() if os.path.exists(os.path.join(out, f)) else None
     page_html = rd("thanh-le-giang-sinh-2026-thong-bao.html")
     check("bài mới xuất bản có trang riêng (URL = /slug.html)", page_html is not None)
