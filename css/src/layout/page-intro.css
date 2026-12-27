@@ -1,85 +1,51 @@
-/* Khối tiêu đề đầu trang (lịch, tổ chức, tin tức, thư viện, sổ quỹ) */
-.page-intro {
+/* ==========================================================
+   PHẦN ĐẦU TRANG (tiêu đề + mô tả ngắn) dùng chung cho các trang nội dung
+   ========================================================== */
+.page-intro,
+.page-hero,
+.page-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center !important;
-  width: 100%;
-  margin-bottom: 30px;
-}
-
-.page-intro-title {
-  text-align: center !important;
-  width: 100% !important;
-  margin: 0 0 10px 0;
-  font-size: 26px;
-  color: var(--navy-blue);
-}
-
-.page-intro-sub {
-  text-align: center !important;
-  width: 100% !important;
-  color: #666;
-  margin: 0;
-}
-
-.page-intro-lead {
-  text-align: center !important;
-  width: 100% !important;
-  color: #666;
-  margin: 0 0 6px 0;
-  font-weight: 600;
-}
-
-.page-intro-note {
-  text-align: center !important;
-  max-width: 620px;
-  color: #666;
-  margin: 0;
-  font-size: 0.92rem;
-}
-
-.page-hero {
+  gap: var(--s-2);
+  margin: var(--s-4) 0 var(--s-5);
   text-align: center;
-  margin: 10px 0 25px 0;
 }
 
-.page-hero-title {
-  color: var(--navy-blue);
-  font-size: 2rem;
-  font-family: "Playfair Display", serif;
-  margin-bottom: 10px;
-}
-
-.page-hero-sub {
-  color: #666;
-  font-size: 15px;
-}
-
-.page-header--md {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.page-header-title--lg {
-  color: var(--navy-blue);
-  font-size: 2rem;
-  margin-bottom: 10px;
-}
-
+.page-intro-title,
+.page-hero-title,
+.page-header-title--lg,
 .page-header-title--md {
-  color: var(--navy-blue);
-  font-size: 1.8rem;
-  margin-bottom: 8px;
+  margin: 0;
+  font-size: var(--fs-h1);
+  color: var(--navy-900);
 }
 
-.page-header-sub {
-  color: #666;
-}
-
+.page-intro-sub,
+.page-intro-lead,
+.page-intro-note,
+.page-hero-sub,
+.page-header-sub,
 .page-header-sub--narrow {
-  color: #666;
-  font-size: 0.95rem;
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  text-wrap: pretty;
 }
+
+/* gạch vàng + chữ thập nhỏ dưới tiêu đề: dấu ấn nhận diện */
+.page-intro-title::after,
+.page-hero-title::after,
+.page-header-title--lg::after,
+.page-header-title--md::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: var(--s-3) auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+}
+
+.page-hero { margin-top: var(--s-5); }

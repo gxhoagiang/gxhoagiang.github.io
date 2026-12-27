@@ -21,6 +21,7 @@ jobs:
         run: |
           python3 tools/build-css.py --check
           python3 tools/seo_apply.py --check
+          python3 tools/optimize_images.py --check
       - name: Dựng thử website từ dữ liệu seed và so với các trang gốc
         run: |
           python3 tools/build_site.py --source file --out /tmp/site_out

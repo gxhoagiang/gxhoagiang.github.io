@@ -1,0 +1,89 @@
+/* ==========================================================
+   NÚT BẤM — vùng bấm tối thiểu 48px (chuẩn ngón tay)
+   ========================================================== */
+.btn,
+.btn-primary,
+.btn-home,
+.btn-calendar,
+.dir-cta-btn,
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 3rem;
+  padding: 0 var(--s-5);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.15s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-home:active,
+.btn-calendar:active,
+.dir-cta-btn:active,
+.load-more-btn:active { transform: scale(0.98); }
+
+.btn-primary,
+.btn-home,
+.dir-cta-btn,
+.load-more-btn {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-home:hover,
+.dir-cta-btn:hover,
+.load-more-btn:hover { background: var(--navy-700); }
+
+.btn-gold,
+.btn-calendar {
+  background: var(--gold-500);
+  color: var(--navy-900);
+  box-shadow: 0 4px 14px rgba(184, 151, 66, 0.35);
+}
+
+.btn-gold:hover,
+.btn-calendar:hover { background: var(--gold-light); }
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-light:hover { background: rgba(255, 255, 255, 0.26); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy-900);
+  border-color: var(--line);
+}
+
+.btn-outline:hover { background: var(--gold-100); border-color: var(--gold-300); }
+
+.btn[disabled],
+.load-more-btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+/* Thẻ nhãn (danh mục) */
+.tag {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--gold-100);
+  color: var(--gold-700);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}

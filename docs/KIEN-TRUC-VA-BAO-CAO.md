@@ -112,3 +112,30 @@ Trung thực về phạm vi, vì môi trường làm việc không truy cập đ
 6. Nội dung cần chủ site quyết định: số điện thoại footer (`tel:xxx`), sổ quỹ `thu-quy.html` (toàn số 0), trang `to-chuc1.html` (bản trùng, đã đặt `noindex`), 7 ảnh không được tham chiếu (`cha_xu.jpg`, `gx_hoagiang.png`, `phaolo.webp`, `su_phu.jpg`, `call_icon.webp`, `mess_icon.webp`, `background.webp`), ảnh thư viện số 95.
 7. Chưa có: đặt lại mật khẩu ngay trong giao diện (dùng bảng điều khiển Supabase), thống kê lượt xem (không có nguồn số liệu đáng tin nên cố ý bỏ qua), bình luận/xem lịch sử phiên bản bài viết (có `audit_log` nhưng chưa có giao diện).
 8. Lịch Công Giáo (`lich-cong-giao.html`) vẫn là trang viết tay; chưa đưa vào CMS.
+
+---
+
+## 10. Phiên bản 3.0: thiết kế lại giao diện (ưu tiên điện thoại)
+
+**Hướng thiết kế:** giữ bản sắc (xanh navy, vàng đồng, logo, chữ Playfair Display cho tiêu đề), nền giấy ngà ấm thay cho ảnh nhà thờ mờ phủ toàn site, chữ thân Inter, bố cục *mobile-first* (viết cho điện thoại trước, mở rộng dần lên máy tính bảng và máy tính).
+
+| Hạng mục | Thay đổi |
+|---|---|
+| Chữ | Font **tự lưu** (Inter + Playfair Display, có tiếng Việt, 106 KB) thay Google Fonts; chữ thân nay thật sự là Inter (trước đó trình duyệt dùng Times mặc định) |
+| Điều hướng | Header gọn 60px, menu bung toàn chiều ngang với mục cao ≥ 52px, **thanh tab cố định phía dưới** (5 mục chính), liên kết "Bỏ qua đến nội dung", nút mạng xã hội chuyển xuống chân trang |
+| Trang chủ | Mặt tiền ảnh nhà thờ + 2 hành động chính, 4 lối tắt, Tin Hot, tin gần đây, dải mời xem lịch lễ; máy tính: hai cột (chữ \| ảnh) để ảnh 799px không bị mờ |
+| Danh sách tin | Điện thoại: thẻ ngang gọn, cả thẻ bấm được; chip lọc **vuốt ngang một hàng**; **"Xem thêm"** (12 bài/lần) thay vì tải 88 bài một lúc |
+| Bài viết | Chữ 17px, dòng 1.75, cột đọc ~68 ký tự, khung phẳng (hết "thẻ trong thẻ"), ảnh bìa nguyên khổ, khối **chia sẻ** (Chia sẻ hệ thống / Facebook / Sao chép liên kết) và **bài liên quan** |
+| Xem ảnh | Toàn màn hình, **vuốt trái/phải**, nút Trước/Sau, bộ đếm, phím mũi tên, khóa cuộn nền |
+| Tổ chức / Lịch lễ | Mục lục vuốt ngang, thẻ hồ sơ gọn; thẻ giờ lễ đọc nhanh, không lồng thẻ |
+| Ảnh | Bản **WebP nhiều cỡ** (`img/opt/`, srcset) cho ảnh bìa, thẻ tin, logo (114 KB → 4 KB) và ảnh nền; ghi sẵn width/height (không giật trang). Ảnh chia sẻ (og:image) vẫn là ảnh gốc lớn |
+
+**Kết quả đo (giả lập điện thoại 390px, mạng 4G chậm, tại máy phát triển; số liệu thực tế trên GitHub Pages có nén và CDN thường tốt hơn):**
+- Lighthouse: hiệu năng ~93–98, truy cập 98–100, thực hành tốt 100, SEO 100, CLS 0.
+- `tests/quality_mobile.py` **45/45**: không tràn ngang ở 7 cỡ màn hình (320→1440px) trên 101 trang; vùng bấm ≥ 44px; CLS < 0,1; font nạp đúng; không yêu cầu mạng lỗi; axe-core (WCAG 2.1 AA) không lỗi.
+- `tests/e2e_site.py` **81/81**, `tests/e2e_admin.py` **79/79**, `supabase/tests/run_db_tests.sh` **102/102**, so khớp 88 bài sinh từ CMS với bản gốc: **0 khác biệt**.
+
+**Thay đổi hành vi cần biết:** danh sách tin phân trang "Xem thêm"; bài cũ hiển thị bằng CSS mới (markup không đổi); các nút nổi mạng xã hội chỉ còn trên máy tính; footer bỏ 2 liên kết `tel:xxx` chưa có số (có sẵn dòng chú thích trong `components/footer.html` để thêm số thật).
+
+**Công cụ mới:** `tools/optimize_images.py` (tạo ảnh WebP + srcset; chạy lại khi thêm ảnh bìa bài cũ), `tests/quality_mobile.py`.
+**Việc chưa làm:** ảnh bìa của *bài mới đăng qua CMS* dùng ảnh đã nén 1600px (chưa có nhiều cỡ); thêm cỡ nhỏ khi tải lên là bước tối ưu tiếp theo.

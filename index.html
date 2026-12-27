@@ -35,9 +35,10 @@
     <meta name="msapplication-TileImage" content="./favicon/ms-icon-144x144.png" />
     <!-- icons:end -->
     <!-- fonts:start -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- fonts:end -->
     <!-- 2. Tiêu đề và Mô tả SEO cho Google -->
     <!-- 3. Open Graph Tags (Hiển thị xem trước trên Zalo, Facebook) -->
@@ -50,28 +51,54 @@
     <!-- Header tự động nhúng qua JS -->
     <header id="header-placeholder"></header>
 
-    <!-- KHU VỰC ĐỘNG: Tin tức & Sự kiện từ posts.js -->
-    <section
-      class="container section-padding home-news"
-    >
-      <div class="section-intro">
-        <span class="tag">Bản Tin Giáo Xứ</span>
-        <h2 class="section-intro-title"
-        >
-          Tin Tức & Sự Kiện Mới Nhất
-        </h2>
-      </div>
-      <div id="dynamic-news-container"></div>
-    </section>
+    <main id="main">
+      <!-- Mặt tiền: ảnh nhà thờ + lời chào + hai hành động chính -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media">
+          <picture>
+            <source type="image/webp" srcset="img/opt/background-799.webp" />
+            <img src="img/background.jpg" alt="Nhà thờ Giáo Xứ Hòa Giang" width="799" height="899" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-content">
+          <span class="hero-kicker">Giáo phận Long Xuyên</span>
+          <h1 class="hero-heading" id="hero-title">Giáo Xứ Hòa Giang</h1>
+          <p class="hero-lead">Xứ Đoàn Phê-rô Đoàn Công Quý. Nơi cộng đoàn cùng cầu nguyện, sống đức tin và sẻ chia yêu thương.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="lich-cong-giao.html">Giờ lễ &amp; Lịch phụng vụ</a>
+            <a class="btn btn-light" href="tin-tuc.html">Tin tức mới</a>
+          </div>
+        </div>
+      </section>
 
-    <!-- Dòng Xem Lịch Công Giáo -->
-    <div class="home-calendar-link">
-      <a class="btn-calendar"
-        href="lich-cong-giao.html"
-      >
-        📅 Xem Lịch Công Giáo
-      </a>
-    </div>
+      <!-- Lối tắt nhanh -->
+      <nav class="container quick" aria-label="Lối tắt nhanh">
+        <a class="quick-link" href="lich-cong-giao.html"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>Giờ lễ</a>
+        <a class="quick-link" href="tin-tuc.html"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h8M8 13h8"/></svg></span>Tin tức</a>
+        <a class="quick-link" href="thu-vien.html"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span>Thư viện ảnh</a>
+        <a class="quick-link" href="to-chuc.html"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span>Tổ chức</a>
+      </nav>
+
+      <!-- KHU VỰC ĐỘNG: tin tức mới (script.js đọc data/posts.json) -->
+      <section class="container section-padding home-news" aria-labelledby="news-title">
+        <div class="section-intro">
+          <span class="tag">Bản Tin Giáo Xứ</span>
+          <h2 class="section-intro-title" id="news-title">Tin Tức &amp; Sự Kiện Mới Nhất</h2>
+        </div>
+        <div id="dynamic-news-container"></div>
+      </section>
+
+      <!-- Dải mời xem lịch -->
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="cta-inner">
+          <div>
+            <h2 id="cta-title">Lịch Công Giáo &amp; Giờ Lễ</h2>
+            <p>Xem giờ Thánh Lễ Chúa Nhật, lễ ngày thường và các ngày lễ trọng của giáo xứ.</p>
+          </div>
+          <a class="btn btn-gold" href="lich-cong-giao.html">Xem lịch lễ</a>
+        </div>
+      </section>
+    </main>
 
     <!-- Footer tự động nhúng qua JS -->
     <footer id="footer-placeholder"></footer>

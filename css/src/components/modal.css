@@ -1,58 +1,85 @@
 /* ==========================================================
-   MODAL XEM ẢNH (lightbox) — dùng chung; markup do js/script.js dựng
+   XEM ẢNH TOÀN MÀN HÌNH (lightbox) — vuốt trái/phải, nút trước/sau, phím mũi tên
    ========================================================== */
 .modal {
   display: none;
   position: fixed;
-  z-index: 1000;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.88);
-  justify-content: center;
+  z-index: 1000;
+  background: rgba(6, 12, 26, 0.94);
   align-items: center;
+  justify-content: center;
+  touch-action: pan-y pinch-zoom;
 }
 
-.modal.is-open {
-  display: flex;
-}
+.modal.is-open { display: flex; }
 
 .modal img {
-  max-width: 90%;
-  max-height: 85vh;
-  border-radius: 8px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+  max-width: 100%;
+  max-height: 100dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.modal-close {
+.modal-close,
+.modal-nav {
   position: absolute;
-  top: 20px;
-  right: 30px;
-  color: var(--white);
-  font-size: 35px;
-  font-weight: bold;
-  line-height: 1;
-  cursor: pointer;
-  background: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
   border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.7rem;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+}
+
+.modal-close { top: calc(var(--s-3) + env(safe-area-inset-top, 0px)); right: var(--s-3); font-size: 2rem; }
+.modal-nav { top: 50%; transform: translateY(-50%); }
+.modal-prev { left: var(--s-2); }
+.modal-next { right: var(--s-2); }
+.modal-close:active,
+.modal-nav:active { background: rgba(255, 255, 255, 0.3); }
+.modal-nav[hidden] { display: none; }
+
+.modal-counter {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--s-4) + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .modal-download {
   position: absolute;
-  top: 20px;
-  right: 80px; /* ngay bên trái nút đóng */
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.2);
-  padding: 8px 16px;
-  border-radius: 20px;
-  display: flex;
+  left: var(--s-3);
+  bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: var(--s-2);
+  min-height: 2.75rem;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 0.88rem;
   font-weight: 600;
-  backdrop-filter: blur(5px);
-  transition: background 0.3s ease;
-  z-index: 1001;
+  backdrop-filter: blur(6px);
 }
 
-.modal-download:hover {
-  background: rgba(255, 255, 255, 0.4);
+.modal-download:hover { background: rgba(255, 255, 255, 0.32); }
+
+@media (max-width: 40rem) {
+  .modal-nav { width: 2.75rem; height: 2.75rem; opacity: 0.85; }
 }

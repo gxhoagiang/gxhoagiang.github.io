@@ -1,23 +1,23 @@
-# Thứ tự nạp = thứ tự cascade. KHÔNG đổi thứ tự nếu chưa kiểm thử giao diện.
+# Thứ tự nạp = thứ tự cascade. utilities/spacing.css PHẢI ở cuối.
+base/fonts.css
 base/variables.css
 base/global.css
 layout/header.css
-components/cards.css
-pages/article.css
-layout/page-intro.css
-pages/calendar.css
-components/filters.css
-pages/gallery.css
 layout/footer.css
-components/floating-widgets.css
-utilities/responsive.css
-components/banner-card.css
-layout/page-spacing.css
-pages/organization.css
-pages/news.css
-pages/home.css
+layout/page-intro.css
+components/buttons.css
+components/cards.css
+components/filters.css
 components/modal.css
+components/share.css
+components/floating-widgets.css
+pages/home.css
+pages/news.css
+pages/article.css
+pages/gallery.css
 pages/library.css
+pages/calendar.css
+pages/organization.css
 pages/funds.css
 pages/updating.css
 utilities/spacing.css

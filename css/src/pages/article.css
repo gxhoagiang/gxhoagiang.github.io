@@ -1,153 +1,192 @@
 /* ==========================================================
-   TRANG BÀI VIẾT (article pages)
-   Thay thế các inline style từng lặp lại trên 88 bài.
+   TRANG BÀI VIẾT & TRANG NỘI DUNG DẠNG BÀI
+   Trải nghiệm đọc trên điện thoại: chữ 17px, dòng 1.75, cột hẹp ~68 ký tự,
+   ảnh bìa nguyên khổ (không cắt, vì nhiều ảnh bìa là poster có chữ).
    ========================================================== */
-.article-card {
-  padding: 30px;
+.article-container {
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin-inline: auto;
+  padding-block: var(--s-3) var(--s-6);
 }
 
+/* Trang danh bạ (doan-sinh) cần bề ngang rộng hơn cột đọc bài */
+.article-container--wide { width: min(100% - 2 * var(--gutter), var(--container)); }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: var(--s-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.back-link:hover { color: var(--navy-900); }
+
+/* Khung bài phẳng: không "thẻ trong thẻ", nội dung tận dụng trọn bề ngang điện thoại */
+.card.article-card,
+.article-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+  transform: none;
+}
+
+.article-header { margin-bottom: var(--s-4); }
+
 .article-title {
-  font-size: 1.8rem;
-  margin-top: 10px;
+  margin: var(--s-3) 0 var(--s-2);
+  font-size: clamp(1.5rem, 1.15rem + 1.9vw, 2.35rem);
+  line-height: 1.22;
+}
+
+.article-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.article-img {
+  width: 100%;
+  height: auto;
+  margin: 0 0 var(--s-5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: var(--gold-100);
 }
 
 .article-content {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #333;
+  font-size: var(--fs-read);
+  line-height: 1.75;
+  color: var(--ink);
 }
 
-/* Ảnh chính của bài: hiển thị đủ khung, không cắt.
-   (margin/bo góc trong inline style cũ vốn đã bị `.card img !important`
-   vô hiệu hóa, nên giá trị hiển thị thực tế là 0 — giữ nguyên.) */
-.article-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  margin: 0;
-  border-radius: 0;
+:where(.article-content) p { margin-bottom: var(--s-4); }
+:where(.article-content) strong,
+:where(.article-content) b { color: var(--navy-900); }
+:where(.article-content) a { color: var(--navy-700); text-decoration: underline; text-underline-offset: 3px; }
+:where(.article-content) ul,
+:where(.article-content) ol { padding-left: 1.4rem; margin-bottom: var(--s-4); }
+:where(.article-content) ul { list-style: disc; }
+:where(.article-content) ol { list-style: decimal; }
+:where(.article-content) li { margin-bottom: var(--s-2); }
+
+.article-subheading,
+.article-subheading-sm {
+  margin: var(--s-5) 0 var(--s-2);
+  font-size: 1.15rem;
+  color: var(--navy-900);
+}
+
+.article-section-heading {
+  margin: var(--s-6) 0 var(--s-3);
+  padding-bottom: var(--s-2);
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--gold-300);
 }
 
 .article-photo {
   display: block;
   width: 100%;
-  height: 190px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius);
-}
-
-.article-subheading {
-  color: var(--navy-blue);
-  margin-bottom: 12px;
-  font-size: 1.15rem;
-}
-
-.article-subheading-sm {
-  color: var(--navy-blue);
-  margin-bottom: 12px;
-  font-size: 1.05rem;
-}
-
-.article-section-heading {
-  color: var(--navy-blue);
-  margin: 25px 0 10px 0;
+  border-radius: var(--radius-sm);
 }
 
 /* Khối nhấn mạnh trong bài */
-.prize-box {
-  background-color: #f8f9fa;
-  border: 1px solid var(--border-color);
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-
-.notice-box {
-  background-color: #f8f9fa;
-  border-left: 4px solid var(--navy-blue);
-  padding: 15px;
-  margin-top: 20px;
-  border-radius: 4px;
-}
-
+.prize-box,
+.notice-box,
 .callout-success {
-  background: #fdfaf6;
-  border-left: 4px solid #27ae60;
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 0 8px 8px 0;
+  margin: var(--s-5) 0;
+  padding: var(--s-4);
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.prize-box { border-left: 5px solid var(--gold-500); background: var(--gold-100); border-color: var(--gold-300); }
+.notice-box { border-left: 5px solid var(--navy-700); background: var(--navy-100); border-color: #cfdaee; }
+.callout-success { border-left: 5px solid var(--ok); background: var(--ok-bg); border-color: #bfe0cc; }
+
+.prize-box > :last-child,
+.notice-box > :last-child,
+.callout-success > :last-child { margin-bottom: 0; }
+
+/* Bố cục 2 cột cũ (có inline style): điện thoại xếp 1 cột */
+.article-content .grid-2 { grid-template-columns: 1fr !important; }   /* !important: đè inline style của bài cũ */
+
+.schedule-list {
+  list-style: none;
+  display: grid;
+  gap: var(--s-2);
+  padding: 0;
+  margin: 0 0 var(--s-4);
+}
+
+.schedule-list li {
+  padding: var(--s-3) var(--s-4);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.schedule-alert {
+  text-align: center;
+  background: var(--danger-bg) !important;
+  border-color: #f3c3be !important;
+  color: var(--danger);
+  font-weight: 700;
 }
 
 /* ----------------------------------------------------------
-   Nội dung do CMS (trình soạn thảo trực quan) tạo ra.
-   Chỉ áp dụng cho .cms-body để KHÔNG ảnh hưởng các bài cũ.
+   Nội dung do CMS (trình soạn thảo trực quan) — chỉ trong .cms-body
    ---------------------------------------------------------- */
-.cms-body {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #333;
-}
-
-.cms-body p {
-  margin-bottom: 15px;
-}
-
-.cms-body h2 {
-  color: var(--navy-blue);
-  font-size: 1.4rem;
-  margin: 25px 0 10px;
-}
-
-.cms-body h3 {
-  color: var(--navy-blue);
-  font-size: 1.15rem;
-  margin: 20px 0 8px;
-}
-
+.cms-body { font-size: var(--fs-read); line-height: 1.75; color: var(--ink); }
+.cms-body p { margin-bottom: var(--s-4); }
+.cms-body h2 { margin: var(--s-6) 0 var(--s-3); font-size: 1.4rem; }
+.cms-body h3 { margin: var(--s-5) 0 var(--s-2); font-size: 1.15rem; }
 .cms-body ul,
-.cms-body ol {
-  margin: 0 0 15px;
-  padding-left: 24px;
-}
-
+.cms-body ol { margin: 0 0 var(--s-4); padding-left: 1.4rem; }
 .cms-body ul { list-style: disc; }
 .cms-body ol { list-style: decimal; }
-.cms-body li { margin-bottom: 6px; }
+.cms-body li { margin-bottom: var(--s-2); }
+.cms-body a { color: var(--navy-700); text-decoration: underline; text-underline-offset: 3px; }
 
 .cms-body blockquote {
-  margin: 18px 0;
-  padding: 10px 18px;
-  border-left: 4px solid var(--gold-accent);
-  background: #faf6ea;
+  margin: var(--s-5) 0;
+  padding: var(--s-3) var(--s-4);
+  border-left: 4px solid var(--gold-500);
+  background: var(--gold-100);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-style: italic;
 }
 
-.cms-body a {
-  color: var(--navy-blue);
-  text-decoration: underline;
-}
-
-.cms-body figure {
-  margin: 22px 0;
-  text-align: center;
-}
-
-.cms-body figure img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 8px;
-}
-
-.cms-body figcaption {
-  margin-top: 8px;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  font-style: italic;
-}
-
+.cms-body figure { margin: var(--s-5) 0; text-align: center; }
+.cms-body figure img { margin: 0 auto; border-radius: var(--radius-sm); }
+.cms-body figcaption { margin-top: var(--s-2); font-size: 0.9rem; font-style: italic; color: var(--muted); }
 .cms-body .ql-align-center { text-align: center; }
 .cms-body .ql-align-right { text-align: right; }
 .cms-body .ql-align-justify { text-align: justify; }
+
+@media (min-width: 40rem) {
+  .article-content .grid-2 { grid-template-columns: 1fr 1fr !important; }
+}
+
+@media print {
+  #header-placeholder,
+  footer,
+  .tabbar,
+  .share,
+  .related,
+  .floating-widgets,
+  .back-link { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .article-container { width: 100%; }
+}

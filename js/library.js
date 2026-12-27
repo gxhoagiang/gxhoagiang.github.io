@@ -17,7 +17,7 @@
     for (let i = nextIndex; i >= stop; i--) {
       const name = `GX-HoaGiang-${String(i).padStart(3, "0")}.jpg`;
       html += `<div class="gallery-card" data-full="./thu_vien/${i}.jpg" data-name="${name}" tabindex="0" role="button" aria-label="Xem ảnh ${i}">
-        <img src="./thu_vien/thumb/${i}.jpg" data-full="./thu_vien/${i}.jpg" alt="Giáo Xứ Hòa Giang" loading="lazy" decoding="async">
+        <img src="./thu_vien/thumb/${i}.jpg" data-full="./thu_vien/${i}.jpg" alt="Ảnh sinh hoạt Giáo Xứ Hòa Giang số ${i}" width="640" height="480" loading="lazy" decoding="async">
       </div>`;
     }
     container.insertAdjacentHTML("beforeend", html);
@@ -40,7 +40,10 @@
     true,
   );
 
-  const open = (card) => openModal(card.dataset.full, card.dataset.name);
+  const open = (card) => {
+    const cards = [...container.querySelectorAll(".gallery-card")];
+    openModal(card.dataset.full, card.dataset.name, cards.map((c) => ({ full: c.dataset.full, name: c.dataset.name })), cards.indexOf(card));
+  };
   container.addEventListener("click", (e) => {
     const card = e.target.closest(".gallery-card");
     if (card) open(card);

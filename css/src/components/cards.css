@@ -1,113 +1,156 @@
 /* ==========================================================
-   3. HỆ THỐNG CARD & LƯỚI TIN TỨC (TRẮNG ĐỤC NHẸ)
+   THẺ TIN (card) + danh sách tin + tin nổi bật
+   Điện thoại: thẻ ngang gọn (ảnh nhỏ + tiêu đề) để lướt nhanh nhiều tin.
+   Máy tính bảng trở lên: thẻ dọc có ảnh lớn.
+   Cả thẻ đều bấm được (liên kết trải rộng bằng ::after).
    ========================================================== */
-.grid-3,
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.card-media { display: block; }
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--gold-100);
+}
+
+.card-body { padding: var(--s-4) var(--s-4) var(--s-5); }
+
+.card-title {
+  margin: var(--s-2) 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--navy-900);
+}
+
+.card-title a { color: inherit; }
+.card-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* cả thẻ là vùng bấm */
+
+.card-desc {
+  margin: 0 0 var(--s-3);
+  font-size: 0.95rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-date {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--s-2);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--gold-700);
+}
+
+/* --- Danh sách tin (trang Tin tức) --- */
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 20px;
-  width: 100%;
+  gap: var(--s-3);
+  margin: var(--s-4) 0;
 }
 
-.card,
-article.card,
-.hero-card,
-.org-card,
-.about-card,
-.info-box {
-  background: rgba(255, 255, 255, 0.9) !important; /* Trắng đục 90% */
-  backdrop-filter: blur(4px);
-  border: 1px solid var(--border-color) !important;
-  border-radius: var(--radius) !important;
-  overflow: hidden !important;
-  box-shadow: var(--shadow-sm) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
-  width: 100% !important;
-  margin-bottom: 0 !important;
-  box-sizing: border-box !important;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+.news-grid .card {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  align-items: stretch;
 }
 
-.card:hover,
-.hero-card:hover,
-.org-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md) !important;
+.news-grid .card-media { height: 100%; }
+.news-grid .card-img { height: 100%; min-height: 6.75rem; aspect-ratio: 1 / 1; }
+.news-grid .card-body { padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.news-grid .card-title { font-size: 0.98rem; margin: var(--s-2) 0 var(--s-1); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.news-grid .card-desc,
+.news-grid .card-link { display: none; }
+.news-grid .tag { align-self: flex-start; font-size: 0.64rem; padding: 0.2rem 0.55rem; }
+
+/* --- Lưới tin gần đây (trang chủ) --- */
+.grid-3 {
+  display: grid;
+  gap: var(--s-4);
 }
 
-/* Ảnh trong thẻ danh sách. Thẻ bài viết (.article-card) có kiểu riêng ở pages/article.css */
-.card:not(.article-card) img,
+/* --- Tin nổi bật --- */
+.hero-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: var(--s-5);
+}
+
 .hero-img {
-  display: block !important;
-  width: 100% !important;
-  height: 190px !important;
-  object-fit: cover !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--gold-100);
 }
 
-.card-body,
-.hero-body {
-  padding: 18px !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
+.hero-body { padding: var(--s-4) var(--s-4) var(--s-5); }
+
+.hero-title {
+  margin: var(--s-3) 0;
+  font-size: clamp(1.3rem, 1.05rem + 1.4vw, 1.9rem);
+  line-height: 1.25;
 }
 
-.tag {
-  align-self: flex-start;
-  background-color: var(--gold-accent);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+.hero-title a { color: inherit; }
+.hero-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+.hero-desc {
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.card-title,
-.hero-title,
-h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--navy-blue);
-  margin: 0 0 8px 0;
-  line-height: 1.35;
-  text-align: left !important;
+.hero-card .article-meta,
+.hero-card .card-date { margin: 0 0 var(--s-3); font-size: 0.85rem; color: var(--muted); }
+
+@media (hover: hover) {
+  .card:hover,
+  .hero-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
 }
 
-.card-desc,
-.card-body p,
-.hero-body p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 14px;
-  text-align: justify !important;
+@media (min-width: 40rem) {
+  .news-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+  .news-grid .card { display: block; }
+  .news-grid .card-img { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+  .news-grid .card-body { display: block; padding: var(--s-4) var(--s-4) var(--s-5); }
+  .news-grid .card-title { font-size: 1.12rem; -webkit-line-clamp: 3; }
+  .news-grid .card-desc,
+  .news-grid .card-link { display: -webkit-box; }
+  .news-grid .card-link { display: inline-flex; }
+  .news-grid .tag { font-size: 0.7rem; padding: 0.28rem 0.7rem; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
 }
 
-.card-link,
-.btn-primary {
-  color: var(--gold-accent);
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.88rem;
-  display: inline-block;
-  margin-top: auto;
+@media (min-width: 64rem) {
+  .news-grid { grid-template-columns: repeat(3, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .hero-card { display: grid; grid-template-columns: 1.15fr 1fr; }
+  .hero-img { height: 100%; aspect-ratio: auto; min-height: 22rem; }
+  .hero-body { padding: var(--s-6); align-self: center; }
 }
-
-.card-link:hover {
-  text-decoration: underline;
-}
-

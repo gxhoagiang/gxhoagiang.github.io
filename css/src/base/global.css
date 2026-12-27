@@ -1,63 +1,163 @@
-
-* {
-  margin: 0;
-  padding: 0;
+/* ==========================================================
+   NỀN TẢNG: reset nhẹ, chữ, liên kết, hình ảnh, tiện ích truy cập
+   ========================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-/* Xóa màu nền đè & cài đặt ảnh nền toàn trang */
-html,
-body {
-  background-color: transparent !important;
-  min-height: 100vh;
-  margin: 0;
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-behavior: smooth;
 }
 
 body {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
-    url("../img/background.jpg") !important;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* chừa chỗ cho thanh điều hướng dưới (chỉ có trên điện thoại) */
+  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  overflow-wrap: break-word;
+}
 
-  background-attachment: fixed !important;
-  background-size: 100vw 100vh !important; /* Ép ảnh bằng đúng 100% chiều rộng và chiều cao màn hình */
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--navy-900);
+  line-height: 1.25;
+  margin: 0 0 var(--s-3);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); font-weight: 700; }
+h2 { font-size: var(--fs-h2); font-weight: 700; }
+h3 { font-size: var(--fs-h3); font-weight: 600; }
+h4 { font-size: 1.05rem; font-weight: 600; }
+
+p {
+  margin: 0 0 var(--s-4);
 }
 
 a {
-  text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  text-decoration: none;
+  -webkit-tap-highlight-color: rgba(184, 151, 66, 0.25);
 }
 
-ul {
-  list-style: none;
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold-300);
+  color: var(--navy-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Liên kết "Bỏ qua đến nội dung" cho người dùng bàn phím / trình đọc màn hình */
+.skip-link {
+  position: absolute;
+  left: var(--s-3);
+  top: -4rem;
+  z-index: 200;
+  padding: var(--s-3) var(--s-4);
+  background: var(--navy-900);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: var(--s-3);
+}
+
+/* Thuộc tính hidden phải luôn thắng các luật display của thành phần (nút, thẻ...) */
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Khung nội dung chung */
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  width: 100%;
-  box-sizing: border-box;
-  background: transparent !important;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
 }
 
 .section-padding {
-  padding: 40px 0;
+  padding-block: var(--s-5);
 }
 
-/* Chuyển các mảng nền màu xám/trắng sang dạng trong suốt */
-.bg-light {
-  background-color: rgba(238, 242, 246, 0.5) !important;
+@media (min-width: 48rem) {
+  .section-padding { padding-block: var(--s-6); }
 }
 
-.bg-navy {
-  background-color: var(--navy-blue);
-  color: var(--white);
+.text-balance { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-.text-center {
-  text-align: center;
+@media (min-width: 56rem) {
+  body { padding-bottom: 0; }
 }
-

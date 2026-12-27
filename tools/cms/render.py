@@ -1,9 +1,11 @@
 """Dựng HTML từ dữ liệu bài viết (cùng markup với các trang viết tay hiện có)."""
 import html
+import os
 import json
 from datetime import datetime, timedelta, timezone
 
 from tools import seo_apply
+from tools.cms import images as I
 from tools.cms.sanitize import clean_html
 
 TZ = timezone(timedelta(hours=7))          # giờ Việt Nam
@@ -37,8 +39,8 @@ def render_article(post, category_name):
 
     cover = ""
     if post.get("cover_image_url"):
-        cover = (f'        <img\n          src="{esc(post["cover_image_url"])}"\n'
-                 f'          alt="{esc(post.get("cover_image_alt") or post["title"])}"\n          class="article-img"\n        />\n\n')
+        attrs = I.cover_attrs(esc(post["cover_image_url"]), esc(post.get("cover_image_alt") or post["title"]))
+        cover = "        " + I.build_tag(attrs) + "\n\n"
     body = clean_html(post.get("content_html") or "")
     if body.strip() and not post.get("legacy_path") and "article-content" not in body:   # bài mới (trình soạn thảo): bọc để có kiểu chữ chuẩn
         body = f'        <div class="article-content cms-body">\n{body}\n        </div>'
@@ -86,8 +88,12 @@ def render_card(post, category_name, category_slug):
     url = post["slug"] + ".html"
     img = ""
     if post.get("cover_image_url"):
-        img = (f'          <a href="{url}">\n            <img src="{esc(post["cover_image_url"])}" '
-               f'alt="{esc(post.get("cover_image_alt") or post["title"])}" class="card-img" loading="lazy" />\n          </a>\n')
+        cu = post["cover_image_url"]
+        attrs = {"src": esc(I.thumb(cu)), "alt": "", "class": "card-img", "width": "640", "height": "400", "loading": "lazy", "decoding": "async"}
+        ss = I.srcset(cu)
+        if ss: attrs["srcset"], attrs["sizes"] = ss, I.SIZES_CARD
+        img = (f'          <a href="{url}" class="card-media" tabindex="-1" aria-hidden="true">\n            '
+               + I.build_tag(attrs) + "\n          </a>\n")
     return f'''        <article class="card" data-category="{esc(category_slug or "tin-tuc")}">
 {img}          <div class="card-body">
             <span class="tag">{esc(category_name or "Tin Giáo Xứ")}</span>
@@ -96,7 +102,7 @@ def render_card(post, category_name, category_slug):
             </h3>
             <p class="card-desc">{esc(post.get("excerpt") or "")}</p>
             <p class="card-date">{date_vi(post["published_at"])}</p>
-            <a href="{url}" class="card-link">Xem Chi Tiết &rarr;</a>
+            <a href="{url}" class="card-link" tabindex="-1" aria-hidden="true">Xem Chi Tiết &rarr;</a>
           </div>
         </article>'''
 
@@ -117,6 +123,6 @@ def post_index(posts, cats_by_id):
             "slug": p["slug"], "url": p["slug"] + ".html", "title": p["title"], "excerpt": p.get("excerpt") or "",
             "category": c.get("name") or "Tin Giáo Xứ", "category_slug": c.get("slug") or "tin-giao-xu",
             "published_at": p["published_at"], "date": date_vi(p["published_at"]),
-            "cover": p.get("cover_image_url") or "", "cover_alt": p.get("cover_image_alt") or p["title"],
+            "cover": p.get("cover_image_url") or "", "thumb": I.thumb(p.get("cover_image_url") or ""), "srcset": I.srcset(p.get("cover_image_url") or "") or "", "cover_alt": p.get("cover_image_alt") or p["title"],
         })
     return json.dumps({"generated_at": datetime.now(TZ).isoformat(timespec="seconds"), "posts": out}, ensure_ascii=False, separators=(",", ":"))

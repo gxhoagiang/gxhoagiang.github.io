@@ -1,99 +1,199 @@
 /* ==========================================================
-   2. HEADER & LOGO & MENU DI ĐỘNG
+   HEADER + MENU + THANH TAB DƯỚI (điện thoại)
+   Thiết kế cho ngón tay: vùng bấm ≥ 44px, menu bung toàn chiều ngang.
    ========================================================== */
-header {
-  background-color: rgba(255, 255, 255, 0.92) !important; /* Kính mờ nhẹ */
-  backdrop-filter: blur(8px); /* Hiệu ứng làm mờ hậu cảnh */
-  border-bottom: 1px solid var(--border-color);
+#header-placeholder {
   position: sticky;
   top: 0;
-  z-index: 1000;
-  width: 100%;
+  z-index: 50;
+  min-height: var(--header-h);          /* giữ chỗ trước khi header được nạp (tránh giật trang) */
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  height: 72px;
-  width: 100%;
-  box-sizing: border-box;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--header-h);
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
+  gap: var(--s-3);
+  min-width: 0;
+  min-height: 2.75rem;
 }
 
 .brand-img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  flex-shrink: 0;
+  flex: none;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--gold-300);
 }
 
 .brand-text-group {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
 }
 
 .brand-main {
-  font-size: 16px;
+  font-family: var(--font-heading);
   font-weight: 700;
-  color: var(--navy-blue);
-  line-height: 1.2;
-}
-
-.brand-sub {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-#main-nav ul {
-  display: flex;
-  gap: 20px;
-}
-
-#main-nav a {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding: 8px 0;
+  font-size: 1.05rem;
+  color: var(--navy-900);
   white-space: nowrap;
 }
 
-#main-nav a:hover,
-#main-nav a.active {
-  color: var(--navy-blue);
-  border-bottom: 2px solid var(--gold-accent);
+.brand-sub {
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-#mobile-btn {
-  display: none;
-}
-
-
-/* Trạng thái tải tin ở trang chủ + focus bàn phím dùng chung */
-.news-status {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 24px 0;
-}
-
-:focus-visible {
-  outline: 2px solid var(--gold-accent);
-  outline-offset: 2px;
-}
-
+/* --- Nút menu --- */
 .mobile-menu-btn {
-  font-family: inherit;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy-900);
+}
+
+.mobile-menu-btn svg { width: 1.4rem; height: 1.4rem; }
+.mobile-menu-btn .icon-close { display: none; }
+.mobile-menu-btn[aria-expanded="true"] .icon-open { display: none; }
+.mobile-menu-btn[aria-expanded="true"] .icon-close { display: block; }
+.mobile-menu-btn[aria-expanded="true"] { background: var(--gold-100); border-color: var(--gold-300); }
+
+/* --- Menu (điện thoại: bung dưới header) --- */
+#main-nav {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  max-height: calc(100dvh - var(--header-h) - var(--tabbar-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#main-nav.show { display: block; }
+
+#main-nav ul {
+  list-style: none;
+  padding: var(--s-2) var(--gutter) var(--s-4);
+}
+
+#main-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 var(--s-4);
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+#main-nav a:active { background: var(--gold-100); }
+
+#main-nav a.active {
+  background: var(--gold-100);
+  box-shadow: inset 4px 0 0 var(--gold-500);
+  color: var(--navy-900);
+}
+
+/* --- Thanh tab dưới (script.js dựng) — chỉ hiện trên điện thoại/máy tính bảng nhỏ --- */
+.tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 16px rgba(11, 29, 58, 0.06);
+}
+
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 3.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.tabbar svg { width: 1.4rem; height: 1.4rem; }
+.tabbar a[aria-current="page"] { color: var(--navy-900); }
+.tabbar a[aria-current="page"] svg { color: var(--gold-500); }
+.tabbar a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 2rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--gold-500);
+}
+.tabbar a { position: relative; }
+
+/* --- Máy tính: menu ngang, bỏ thanh tab --- */
+@media (min-width: 56rem) {
+  .tabbar,
+  .mobile-menu-btn { display: none; }
+
+  #header-placeholder { backdrop-filter: saturate(1.4) blur(10px); background: rgba(255, 255, 255, 0.9); }
+
+  .brand-img { width: 2.9rem; height: 2.9rem; }
+  .brand-main { font-size: 1.2rem; }
+  .brand-sub { font-size: 0.75rem; }
+
+  #main-nav {
+    display: block;
+    position: static;
+    box-shadow: none;
+    border: 0;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+  }
+
+  #main-nav ul {
+    display: flex;
+    gap: var(--s-1);
+    padding: 0;
+  }
+
+  #main-nav a {
+    min-height: 2.75rem;
+    padding: 0 var(--s-4);
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    border-radius: 999px;
+  }
+
+  #main-nav a:hover { background: var(--gold-100); }
+  #main-nav a.active { box-shadow: none; background: var(--navy-900); color: #fff; }
 }

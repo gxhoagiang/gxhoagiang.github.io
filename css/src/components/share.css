@@ -1,0 +1,27 @@
+/* ==========================================================
+   CHIA SẺ + BÀI VIẾT LIÊN QUAN (script.js chèn vào cuối bài)
+   ========================================================== */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-5) 0;
+  padding: var(--s-4);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.share-label { flex: 1 0 100%; margin: 0; font-weight: 700; font-size: 0.9rem; color: var(--navy-900); }
+
+.share .btn { min-height: 2.75rem; padding: 0 var(--s-4); font-size: 0.88rem; flex: 1 1 auto; }
+
+.related { margin: var(--s-6) 0 var(--s-4); }
+.related h2 { font-size: 1.25rem; }
+.related .news-grid { margin-top: var(--s-3); }
+
+@media (min-width: 40rem) {
+  .share-label { flex: 0 0 auto; margin-right: var(--s-2); }
+  .share .btn { flex: 0 0 auto; }
+}

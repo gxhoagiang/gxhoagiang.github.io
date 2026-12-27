@@ -33,9 +33,10 @@
     <meta name="msapplication-TileImage" content="./favicon/ms-icon-144x144.png" />
     <!-- icons:end -->
     <!-- fonts:start -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- fonts:end -->
     <!-- Android & PWA & Windows -->
     <link rel="stylesheet" href="css/style.css" />
@@ -44,12 +45,12 @@
   <body>
     <header id="header-placeholder"></header>
 
-    <main class="container section-padding article-container">
+    <main class="container section-padding article-container article-container--wide">
       <a href="to-chuc.html" class="back-link"
         >&larr; Quay lại Cơ Cấu Tổ Chức</a
       >
 
-      <article class="card article-card">
+      <article class="article-card">
         <div class="article-header">
           <span class="tag">Đoàn Sinh</span>
           <h1 class="article-title">

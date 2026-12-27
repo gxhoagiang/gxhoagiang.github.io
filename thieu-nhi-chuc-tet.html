@@ -36,9 +36,10 @@
     <meta name="msapplication-TileImage" content="./favicon/ms-icon-144x144.png" />
     <!-- icons:end -->
     <!-- fonts:start -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- fonts:end -->
     <!-- Android & PWA & Windows -->
     <!-- Font chữ & File CSS giao diện (Luôn đặt dưới cùng) -->
@@ -63,11 +64,7 @@
           <p class="article-meta">Đăng ngày: 15/02/2026 | #gxhoagiang</p>
         </div>
 
-        <img
-          src="./img/li_xi_tet_2026.jpg"
-          alt="Thiếu nhi chúc Tết Cha Tuyên Úy Giáo Xứ Hòa Giang"
-          class="article-img"
-        />
+        <img src="./img/li_xi_tet_2026.jpg" srcset="/img/opt/li_xi_tet_2026-320.webp 320w, /img/opt/li_xi_tet_2026-640.webp 640w, /img/opt/li_xi_tet_2026-1024.webp 1024w, /img/li_xi_tet_2026.jpg 1276w" sizes="(min-width: 48rem) 704px, 100vw" alt="Thiếu nhi chúc Tết Cha Tuyên Úy Giáo Xứ Hòa Giang" class="article-img" width="1276" height="956" decoding="async" fetchpriority="high" />
 
         <div class="u-mb-20">
           <b

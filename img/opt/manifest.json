@@ -1,0 +1,696 @@
+{
+"/img/117_vi_thanh_tu_dao_viet_nam.jpg": {
+"stem": "117_vi_thanh_tu_dao_viet_nam",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/9_nam_hong_an_lmuc.jpg": {
+"stem": "9_nam_hong_an_lmuc",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/ban_hoa_ngay_tet.jpg": {
+"stem": "ban_hoa_ngay_tet",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/ban_on_goi_giao_xu.jpg": {
+"stem": "ban_on_goi_giao_xu",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/be_mac_dang_hoa_2026.jpg": {
+"stem": "be_mac_dang_hoa_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/bo_nhiem_lmuc_2026.jpg": {
+"stem": "bo_nhiem_lmuc_2026",
+"widths": [
+320,
+640,
+661
+]
+},
+"/img/bon_mang_cha_so_phanxico_xavie.jpg": {
+"stem": "bon_mang_cha_so_phanxico_xavie",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/bon_mang_gk_2a.jpg": {
+"stem": "bon_mang_gk_2a",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/bon_mang_gx.jpg": {
+"stem": "bon_mang_gx",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/bon_mang_huan_luyen_vien_mose.jpg": {
+"stem": "bon_mang_huan_luyen_vien_mose",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/bon_mang_khu_1.jpg": {
+"stem": "bon_mang_khu_1",
+"widths": [
+320,
+640,
+810
+]
+},
+"/img/bon_mang_lop_mose_2.jpg": {
+"stem": "bon_mang_lop_mose_2",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/cao_pho_duc_hong_y.jpg": {
+"stem": "cao_pho_duc_hong_y",
+"widths": [
+320,
+640,
+662
+]
+},
+"/img/cap_thuoc_mien_phi.jpg": {
+"stem": "cap_thuoc_mien_phi",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/cham_ban_trai_2026.jpg": {
+"stem": "cham_ban_trai_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/chia_se_qua_tet.jpg": {
+"stem": "chia_se_qua_tet",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/chia_tay_cac_thay_2026.jpg": {
+"stem": "chia_tay_cac_thay_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/chien_binh_2026.jpg": {
+"stem": "chien_binh_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/chuan_bi_cho_don_hai_nhi_giesu_giang_sinh.jpg": {
+"stem": "chuan_bi_cho_don_hai_nhi_giesu_giang_sinh",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/chuc_mung_ngay_nha_giao_viet_nam_2026.jpg": {
+"stem": "chuc_mung_ngay_nha_giao_viet_nam_2026",
+"widths": [
+320,
+640,
+960
+]
+},
+"/img/chuong_trinh_kinh_ly_2026.jpg": {
+"stem": "chuong_trinh_kinh_ly_2026",
+"widths": [
+320,
+640,
+960
+]
+},
+"/img/chuong_trinh_muc_vu_thuong_nhat.jpg": {
+"stem": "chuong_trinh_muc_vu_thuong_nhat",
+"widths": [
+320,
+640,
+720
+]
+},
+"/img/chuong_trinh_phung_vu_thang_11.jpg": {
+"stem": "chuong_trinh_phung_vu_thang_11",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/cn4_phuc_sinh_2026.jpg": {
+"stem": "cn4_phuc_sinh_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/com_chieu_va_lua_trai_2026.jpg": {
+"stem": "com_chieu_va_lua_trai_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/cong_tac_chuan_bi_vui_trung_thu.jpg": {
+"stem": "cong_tac_chuan_bi_vui_trung_thu",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/hanh_huong_2026.jpg": {
+"stem": "hanh_huong_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/hien_mau_2026.jpg": {
+"stem": "hien_mau_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/hoc_giao_ly_thang_man_coi.jpg": {
+"stem": "hoc_giao_ly_thang_man_coi",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/hoi_ca_giao_luu_thanh_ca_hat_ha_tien.jpg": {
+"stem": "hoi_ca_giao_luu_thanh_ca_hat_ha_tien",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/hoi_cho_xuan_2026.jpg": {
+"stem": "hoi_cho_xuan_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/ket_thuc_trai_he_2026.jpg": {
+"stem": "ket_thuc_trai_he_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/khai_giang_giao_li_2026-2027.jpg": {
+"stem": "khai_giang_giao_li_2026-2027",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/khong_khi_trai_he_2026.jpg": {
+"stem": "khong_khi_trai_he_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/ki_niem_trai_he_2026.jpg": {
+"stem": "ki_niem_trai_he_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/lan_chuoi_man_coi.jpg": {
+"stem": "lan_chuoi_man_coi",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/le_tro_2026.jpg": {
+"stem": "le_tro_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/legio_mariae_tong_hoi_thuong_nien.jpg": {
+"stem": "legio_mariae_tong_hoi_thuong_nien",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/li_xi_tet_2026.jpg": {
+"stem": "li_xi_tet_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/lich_phuc_vu.jpg": {
+"stem": "lich_phuc_vu",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/loc_xuan_2026.jpg": {
+"stem": "loc_xuan_2026",
+"widths": [
+320,
+509
+]
+},
+"/img/logo_nam_muc_vu_2027.jpg": {
+"stem": "logo_nam_muc_vu_2027",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/loi_cam_on_cha_so.jpg": {
+"stem": "loi_cam_on_cha_so",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/mam_xanh_tin_yeu.jpg": {
+"stem": "mam_xanh_tin_yeu",
+"widths": [
+320,
+509
+]
+},
+"/img/moi_kito_huu_la_mot_mon_de_thua_sai.jpg": {
+"stem": "moi_kito_huu_la_mot_mon_de_thua_sai",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/mot_tam_long_mot_long_hieu_thao.jpg": {
+"stem": "mot_tam_long_mot_long_hieu_thao",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/mung_bon_mang_2026.jpg": {
+"stem": "mung_bon_mang_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/mung_bon_mang_ca_doan_teresa.jpg": {
+"stem": "mung_bon_mang_ca_doan_teresa",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/mung_bon_mang_thanh_teresa.jpg": {
+"stem": "mung_bon_mang_thanh_teresa",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/on_dai_xa.jpg": {
+"stem": "on_dai_xa",
+"widths": [
+320,
+526
+]
+},
+"/img/phat_qua_dau_thang.jpg": {
+"stem": "phat_qua_dau_thang",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/phat_qua_tu_thien.jpg": {
+"stem": "phat_qua_tu_thien",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/phut_hoi_tam_2026.jpg": {
+"stem": "phut_hoi_tam_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/ruoc_le_lan_dau_2026.jpg": {
+"stem": "ruoc_le_lan_dau_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/san_khau_san_sang_2026.jpg": {
+"stem": "san_khau_san_sang_2026",
+"widths": [
+320,
+417
+]
+},
+"/img/sinh_hoat_sau_gio_giao_ly_xu_doan.jpg": {
+"stem": "sinh_hoat_sau_gio_giao_ly_xu_doan",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tap_nghi_thuc_2026.jpg": {
+"stem": "tap_nghi_thuc_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thang_11_cau_nguyen_cho_cac_linh_hon.jpg": {
+"stem": "thang_11_cau_nguyen_cho_cac_linh_hon",
+"widths": [
+320,
+640,
+810
+]
+},
+"/img/thanh_le_bon_mang_ca_doan_thieu_nhi.jpg": {
+"stem": "thanh_le_bon_mang_ca_doan_thieu_nhi",
+"widths": [
+320,
+509
+]
+},
+"/img/thanh_le_bon_mang_ca_doan_xu.jpg": {
+"stem": "thanh_le_bon_mang_ca_doan_xu",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_bon_mang_giao_khu_4.jpg": {
+"stem": "thanh_le_bon_mang_giao_khu_4",
+"widths": [
+320,
+640,
+683
+]
+},
+"/img/thanh_le_bon_mang_gioi_hien_mau_2026.jpg": {
+"stem": "thanh_le_bon_mang_gioi_hien_mau_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_bon_mang_khu_3.jpg": {
+"stem": "thanh_le_bon_mang_khu_3",
+"widths": [
+320,
+640,
+960
+]
+},
+"/img/thanh_le_bon_mang_thanh_nu_cecilia.jpg": {
+"stem": "thanh_le_bon_mang_thanh_nu_cecilia",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_cau_cho_tin_huu_da_qua_doi.jpg": {
+"stem": "thanh_le_cau_cho_tin_huu_da_qua_doi",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_chao_co_chuan_bi_nhap_trai_2026.jpg": {
+"stem": "thanh_le_chao_co_chuan_bi_nhap_trai_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_duc_maria_vo_nhiem_nguyen_toi.jpg": {
+"stem": "thanh_le_duc_maria_vo_nhiem_nguyen_toi",
+"widths": [
+320,
+640,
+960
+]
+},
+"/img/thanh_le_mung_bon_mang_khu_1.jpg": {
+"stem": "thanh_le_mung_bon_mang_khu_1",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_mung_kinh_thanh_phanxico_xavie.jpg": {
+"stem": "thanh_le_mung_kinh_thanh_phanxico_xavie",
+"widths": [
+320,
+509
+]
+},
+"/img/thanh_le_rltt_2026.jpg": {
+"stem": "thanh_le_rltt_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_ruoc_le_lan_dau_2026.jpg": {
+"stem": "thanh_le_ruoc_le_lan_dau_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/thanh_le_ta_on_lmuc.jpg": {
+"stem": "thanh_le_ta_on_lmuc",
+"widths": [
+320,
+640,
+960
+]
+},
+"/img/them_suc_2026.jpg": {
+"stem": "them_suc_2026",
+"widths": [
+320,
+640,
+960
+]
+},
+"/img/theo_chan_nhung_chuyen_di.jpg": {
+"stem": "theo_chan_nhung_chuyen_di",
+"widths": [
+320,
+590
+]
+},
+"/img/thong_bao_quy_cha_tinh_tam_2026.jpg": {
+"stem": "thong_bao_quy_cha_tinh_tam_2026",
+"widths": [
+320,
+526
+]
+},
+"/img/thu_sau_tuan_thanh_2026.jpg": {
+"stem": "thu_sau_tuan_thanh_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tinh_tam_xung_toi_hien_mau.jpg": {
+"stem": "tinh_tam_xung_toi_hien_mau",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tong_ket_2025_2026.jpg": {
+"stem": "tong_ket_2025_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tri_an_ngay_nha_giao_xu_doan.jpg": {
+"stem": "tri_an_ngay_nha_giao_xu_doan",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tro_choi_lon.jpg": {
+"stem": "tro_choi_lon",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tro_choi_sh_do_vui_tk_2026.jpg": {
+"stem": "tro_choi_sh_do_vui_tk_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tron_nghia_tri_an_ven_tinh_hieu_thao.jpg": {
+"stem": "tron_nghia_tri_an_ven_tinh_hieu_thao",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/truyen_truc_pho_te_2026.jpg": {
+"stem": "truyen_truc_pho_te_2026",
+"widths": [
+320,
+503
+]
+},
+"/img/tuan_thanh_2026.jpg": {
+"stem": "tuan_thanh_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/tuyen_hua_bao_dong_2026.jpg": {
+"stem": "tuyen_hua_bao_dong_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/ve_so.webp": {
+"stem": "ve_so",
+"widths": [
+320,
+587
+]
+},
+"/img/vong_phuc_sinh_2026.jpg": {
+"stem": "vong_phuc_sinh_2026",
+"widths": [
+320,
+640,
+1024
+]
+},
+"/img/vui_trung_thu.jpg": {
+"stem": "vui_trung_thu",
+"widths": [
+320,
+640,
+1024
+]
+}
+}

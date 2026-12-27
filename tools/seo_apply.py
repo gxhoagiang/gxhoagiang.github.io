@@ -69,6 +69,12 @@ def load_articles():
         img = c.select_one("img")
         img_src = (img.get("src") if img else "") or ""
         img_src = re.sub(r"^(\./|/)", "", img_src)
+        m = re.match(r"img/opt/(.+)-\d+\.webp$", img_src)      # thẻ tin dùng ảnh nhỏ; ảnh chia sẻ (og:image) luôn phải là ảnh GỐC lớn
+        if m:
+            mp = "img/opt/manifest.json"
+            if os.path.exists(mp):
+                for k, v in json.load(open(mp, encoding="utf-8")).items():
+                    if v["stem"] == m.group(1): img_src = k.lstrip("/"); break
         out[f] = dict(title=one_line(a.get_text()), desc=t(".card-desc"), tag=t(".tag"), date=iso_date(t(".card-date")),
                       img=img_src if img_src and os.path.exists(img_src) else DEFAULT_IMG)
     return out
@@ -86,9 +92,10 @@ ICONS = """<!-- icons:start -->
     <!-- icons:end -->""" % (THEME, THEME)
 
 FONTS = """<!-- fonts:start -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- fonts:end -->"""
 
 def seo_block(fn, title, desc, image, kind, published, section, noindex):

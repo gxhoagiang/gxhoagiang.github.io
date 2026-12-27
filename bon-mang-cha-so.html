@@ -37,9 +37,10 @@
     <meta name="msapplication-TileImage" content="./favicon/ms-icon-144x144.png" />
     <!-- icons:end -->
     <!-- fonts:start -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- fonts:end -->
     <!-- Font chữ & File CSS giao diện -->
     <link rel="stylesheet" href="css/style.css" />
@@ -62,7 +63,7 @@
         </div>
 
         <!-- Ảnh bài viết -->
-        <img src="./img/bon_mang_cha_so_phanxico_xavie.jpg" alt="Thánh lễ mừng kính Thánh Phanxicô Xaviê - Bổn mạng Cha sở" class="article-img" />
+        <img src="./img/bon_mang_cha_so_phanxico_xavie.jpg" srcset="/img/opt/bon_mang_cha_so_phanxico_xavie-320.webp 320w, /img/opt/bon_mang_cha_so_phanxico_xavie-640.webp 640w, /img/opt/bon_mang_cha_so_phanxico_xavie-1024.webp 1024w, /img/bon_mang_cha_so_phanxico_xavie.jpg 1488w" sizes="(min-width: 48rem) 704px, 100vw" alt="Thánh lễ mừng kính Thánh Phanxicô Xaviê - Bổn mạng Cha sở" class="article-img" width="1488" height="2048" decoding="async" fetchpriority="high" />
 
         <div class="article-content">
           <p class="u-mb-15 u-fw-600 u-italic">

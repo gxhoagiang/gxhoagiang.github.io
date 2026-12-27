@@ -1,19 +1,74 @@
 /* ==========================================================
-   1. RESET & BIẾN TOÀN CỤC (VARIABLES)
+   BIẾN THIẾT KẾ (design tokens) — nguồn duy nhất cho màu, chữ, khoảng cách, bo góc, bóng.
+   Giữ nguyên bản sắc: xanh navy + vàng đồng + Playfair Display cho tiêu đề.
    ========================================================== */
 :root {
-  --navy-blue: #0b1d3a;
-  --gold-accent: #b89742;
-  --gold-light: rgb(235, 170, 40); /* tiêu đề footer */
-  --navy-footer: #0f2b5c; /* xanh đậm của khối footer & nút trang chủ (khác --navy-blue, giữ nguyên nhận diện hiện có) */
+  /* --- Màu thương hiệu --- */
+  --navy-blue: #0b1d3a;        /* tên cũ, giữ để tương thích */
+  --navy-900: #0b1d3a;
+  --navy-800: #0f2b5c;
+  --navy-700: #1a3c78;
+  --navy-100: #e9eef8;
+  --gold-accent: #b89742;      /* tên cũ */
+  --gold-500: #b89742;
+  --gold-700: #80651f;         /* chữ vàng trên nền sáng (tương phản ≥ 5:1) */
+  --gold-300: #e6d196;
+  --gold-100: #f7f0dd;
+  --gold-light: #e8c56a;       /* chữ vàng trên nền tối */
+  --navy-footer: #0f2b5c;
+
+  /* --- Nền & chữ --- */
+  --paper: #faf7f0;            /* nền trang: giấy ngà ấm */
+  --surface: #ffffff;
   --white: #ffffff;
-  --bg-body: #f4f6f9;
-  --border-color: #d1d5db;
-  --text-main: #1f2937;
-  --text-muted: #4b5563;
-  --radius: 10px;
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
-  --font-body: "Inter", sans-serif;
-  --font-heading: "Playfair Display", serif;
+  --ink: #1b2335;
+  --muted: #586174;
+  --line: #e7e0cf;
+  --ok-bg: #e7f4ec;
+  --ok: #1f6b44;
+  --danger-bg: #fdecea;
+  --danger: #a3261b;
+  /* tên cũ */
+  --bg-body: var(--paper);
+  --border-color: var(--line);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+
+  /* --- Chữ --- */
+  --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Playfair Display", "Playfair Fallback", Georgia, "Times New Roman", serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-read: 1.0625rem;                                  /* cỡ chữ đọc bài trên điện thoại: 17px */
+  --fs-h1: clamp(1.65rem, 1.25rem + 2vw, 2.6rem);
+  --fs-h2: clamp(1.35rem, 1.1rem + 1.2vw, 1.85rem);
+  --fs-h3: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+
+  /* --- Khoảng cách (thang 4px) --- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --gutter: 1rem;
+
+  /* --- Bố cục --- */
+  --container: 72rem;
+  --measure: 44rem;            /* độ rộng cột đọc bài (~68 ký tự) */
+  --header-h: 3.75rem;
+  --tabbar-h: 3.75rem;
+
+  /* --- Bo góc, bóng, chuyển động --- */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(11, 29, 58, 0.06), 0 2px 8px rgba(11, 29, 58, 0.04);
+  --shadow-md: 0 4px 12px rgba(11, 29, 58, 0.08), 0 12px 32px rgba(11, 29, 58, 0.06);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 1.5rem; --header-h: 4.25rem; }
 }
